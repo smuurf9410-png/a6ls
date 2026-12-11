@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أطلس — اختبار الدول</title>
+<meta name="claude:search" content="تطبيق تعلّم واختبار جغرافيا وفلك بالعربية: قائمة بكل أعلام الدول وعواصمها وعملاتها ولغاتها الرسمية مع بحث، وخريطة عالم قابلة للتكبير تعرض اسم كل دولة ولغتها عند الضغط. وقسم للمجموعة الشمسية فيه مجسّم متحرك للشمس والكواكب مرتّبة من الأقرب إلى الأبعد، ونمط الحركة الحقيقية حيث تسبح الشمس في المجرّة وترسم الكواكب حولها مسارات حلزونية، ورحلة إلى أعماق الفضاء من الأرض إلى درب التبّانة والكون المرئي، وبطاقة لكل كوكب: طبقاته الداخلية وأقماره والمهمات التي زارته وحاسبة لوزنك وعمرك هناك. ويضم أربعة اختبارات: الأعلام، العواصم، الخريطة، والكواكب. تصميم زجاجي داكن بأسلوب أنظمة الهواتف الحديثة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful-premium, calm glass, nothing loud except the moment of truth
+   IDEA: a night-time planetarium console — the globe is the instrument, cards float like glass panes
+   PICTURE: the flag itself, huge and lit; on the map tab, a full-bleed living globe
+   COLOUR/TYPE: deep ocean night, glass whites, iOS blue for action, mint for right, coral for wrong; Readex Pro
+   LAYOUT: compact header, region chips, one centred stage, floating glass tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eef6,#05070f);--ink:light-dark(#0b1222,#eef2ff);--mute:light-dark(#5b6680,#8f9bb8);
+--glass:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.06));--glass2:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.1));
+--line:light-dark(rgba(15,30,60,.09),rgba(255,255,255,.11));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+--acc:#2f7bff;--ok:#18c48f;--bad:#ff5468;--shadow:light-dark(0 20px 50px -20px rgba(30,50,100,.35),0 30px 70px -25px rgba(0,0,0,.8));
+--a1:light-dark(#9cc2ff,#1d4fd8);--a2:light-dark(#9ff0dc,#0b8f86);--a3:light-dark(#ffd2c2,#7a2b52);
+--oc1:light-dark(#d6e6fb,#0f2448);--oc2:light-dark(#a7c3ea,#040a19);--land:light-dark(#fbfcff,#2e4670);--landx:light-dark(#e3e9f3,#1a2740);--bord:light-dark(rgba(30,50,90,.28),rgba(255,255,255,.16));--hov:light-dark(#7fb0ff,#3f6fd8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.aur{position:fixed;inset:-20%;z-index:-1;opacity:.8;pointer-events:none}
+.aur i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent)!important;animation:drift 26s ease-in-out infinite alternate}
+.aur i:nth-child(1){--c:var(--a1);top:-10%;right:-5%}
+.aur i:nth-child(2){--c:var(--a2);bottom:-15%;left:-10%;animation-duration:32s}
+.aur i:nth-child(3){--c:var(--a3);top:40%;right:30%;width:35vmax;height:35vmax;opacity:.6;animation-duration:38s}
+@keyframes drift{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.gl{background:var(--glass);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),var(--shadow)}
+header{flex:none;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 16px) max(5vw,16px) 6px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#4d8dff,#1747c9);box-shadow:0 8px 20px -6px #2f7bff99,inset 0 1px 0 #ffffff66;flex:none}
+h1{margin:0;font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--mute)}
+.stats{margin-inline-start:auto;display:flex;gap:6px;padding:6px;border-radius:99px}
+.stat{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat svg{width:16px;height:16px}
+.stat.fire{background:linear-gradient(135deg,#ff8a3d33,#ff3d6b22)}
+.chips{flex:none;display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px) 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:99px;padding:9px 16px;font-size:14px;min-height:40px;transition:.25s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+main{flex:1;position:relative;display:flex;flex-direction:column}
+.view{display:none;flex:1;flex-direction:column;align-items:center;padding:8px max(5vw,16px) calc(120px + env(safe-area-inset-bottom));animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.view.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.card{width:min(560px,100%);border-radius:34px;padding:22px;position:relative}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:14px;gap:8px}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:var(--landx);gap:2px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:99px;font-size:13px;min-height:34px;color:var(--mute);transition:.25s}
+.seg button[aria-pressed=true]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.stage{aspect-ratio:4/3;width:100%;border-radius:22px;display:grid;place-items:center;position:relative;perspective:900px}
+.flag{width:86%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:0 26px 50px -18px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);animation:flip .7s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes flip{from{opacity:0;transform:rotateY(-35deg) rotateX(12deg) scale(.8)}}
+.flag.shine{position:relative}
+.qtext{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;text-align:center;text-wrap:balance;animation:flip .6s cubic-bezier(.2,.9,.25,1.15)}
+.qlab{font-size:15px;color:var(--mute);text-align:center;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.opt{border:1px solid var(--line);background:var(--glass2);border-radius:20px;min-height:62px;padding:12px 14px;font-size:16px;font-weight:500;text-align:center;transition:transform .2s,background .3s,border-color .3s;animation:pop .45s backwards cubic-bezier(.2,.9,.3,1.3)}
+.opt:nth-child(2){animation-delay:.05s}.opt:nth-child(3){animation-delay:.1s}.opt:nth-child(4){animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.opt:active{transform:scale(.96)}
+.opt.ok{background:var(--ok);color:#fff;border-color:transparent;box-shadow:0 10px 30px -8px var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:transparent;animation:shake .45s}
+.opt.dim{opacity:.4}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.reveal{display:none;align-items:center;gap:14px;margin-top:16px;padding:12px;border-radius:20px;background:var(--landx);animation:pop .5s}
+.reveal.on{display:flex}
+.reveal img{width:64px;aspect-ratio:4/3;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.reveal b{display:block;font-size:17px}.reveal span{font-size:14px;color:var(--mute)}
+.next{display:block;width:100%;margin-top:14px;border:0;border-radius:20px;min-height:54px;background:var(--acc);color:#fff;font-weight:600;font-size:17px;box-shadow:0 12px 28px -10px var(--acc);opacity:0;pointer-events:none;transform:translateY(6px);transition:.3s}
+.next.on{opacity:1;pointer-events:auto;transform:none}
+#v-map{padding:0;position:absolute;inset:0}
+body.map .aur i{animation-play-state:paused}
+body.map nav,#v-map .gl{backdrop-filter:none;-webkit-backdrop-filter:none;background:light-dark(rgba(255,255,255,.93),rgba(17,24,44,.92))}
+.vseg{position:absolute;right:max(5vw,16px);bottom:calc(118px + env(safe-area-inset-bottom));z-index:2;padding:4px;border-radius:99px}
+.vseg button{display:flex;align-items:center;gap:6px}.vseg svg{width:16px;height:16px}
+#v-map.flat .toast{top:10px;bottom:auto;transform:translate(-50%,-30px)}#v-map.flat .toast.on{transform:translate(-50%,0)}
+#v-map.flat canvas{cursor:pointer}
+#v-map .mq{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 10px 8px 18px;border-radius:26px;width:auto;max-width:calc(100% - 32px);white-space:nowrap}
+#v-map .mq .qlab{font-size:14px}#v-map .mq .qtext{font-size:22px}#v-map .mq .seg{margin:0}
+#v-map.flat .toast.bot{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,30px)}#v-map.flat .toast.bot.on{transform:translate(-50%,0)}
+.fig{position:absolute;inset:0;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig canvas.drag{cursor:grabbing}
+.mq{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 32px));border-radius:28px;padding:14px 18px;text-align:center;z-index:2}
+.mq{transition:.45s cubic-bezier(.2,.9,.25,1.1)}.mq.hide{opacity:0;transform:translate(-50%,-30px) scale(.95);pointer-events:none}
+.mq .qlab{margin:0 0 2px}
+.mq .qtext{font-size:clamp(24px,6vw,34px)}
+.mq .seg{margin-top:10px}
+.zoom{position:absolute;left:max(5vw,16px);bottom:calc(118px + env(safe-area-inset-bottom));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;z-index:2}
+.zoom button{border:0;background:none;width:48px;height:48px;font-size:22px;display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.toast{position:absolute;bottom:calc(112px + env(safe-area-inset-bottom));left:50%;width:min(480px,calc(100% - 32px));transform:translate(-50%,30px);opacity:0;pointer-events:none;border-radius:26px;padding:14px;transition:.45s cubic-bezier(.2,.9,.25,1.1);z-index:3}
+.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast .row{display:flex;align-items:center;gap:12px}
+.toast img{width:58px;aspect-ratio:4/3;border-radius:8px;object-fit:cover;flex:none}
+.toast b{font-size:17px;display:block}.toast span{font-size:14px;color:var(--mute)}
+.toast .next{margin-top:12px;min-height:48px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;margin-bottom:4px}
+nav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:99px;z-index:10;width:min(420px,calc(100% - 32px))}
+nav button{flex:1;border:0;background:none;border-radius:99px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:56px;transition:.3s}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{background:var(--glass2);color:var(--acc);box-shadow:inset 0 1px 0 var(--hi),0 4px 14px -6px rgba(0,0,0,.3)}
+.load{position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:var(--bg);transition:opacity .6s}
+.load.off{opacity:0;pointer-events:none}
+.load div{width:200px;text-align:center;font-size:14px;color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:var(--landx);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .2s}
+.burst{position:fixed;pointer-events:none;z-index:60}
+.burst i{position:absolute;width:8px;height:8px;border-radius:2px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+body.learn .quiz,body.learn .stats{display:none}body:not(.learn) .lrn{display:none}
+header{flex-wrap:wrap}.mode{margin-inline-start:auto}.mode+.stats{margin-inline-start:0}.mode button{min-height:38px;padding:7px 16px;font-size:14px}
+.lwrap{width:min(1100px,100%)}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:16px;position:sticky;top:8px;z-index:3}
+.search{flex:1;width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line);background:var(--glass2);border-radius:99px;padding:11px 20px;min-height:48px;outline:none;box-shadow:0 8px 24px -14px rgba(0,0,0,.4)}
+.search:focus{border-color:var(--acc)}.search::placeholder{color:var(--mute)}
+.count{color:var(--mute);font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fc{border:1px solid var(--line);background:var(--glass2);border-radius:22px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px;text-align:center;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.fc:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(0,0,0,.5)}
+.fc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);margin-bottom:8px}
+.fc b{font-size:15px;font-weight:600;line-height:1.3}.fc i{font-style:normal;font-size:12px;color:var(--mute);opacity:.85}.reveal span,.toast span:not(.tag){display:block}.sbox dl .wide{grid-column:1/-1}.sbox small{font-size:13px;color:var(--mute);font-weight:400}.fc span{font-size:13px;color:var(--mute)}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cr{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--glass2);border-radius:20px;padding:10px 14px;transition:transform .25s}
+.cr:hover{transform:translateY(-2px)}.cr img{grid-row:span 2;width:60px;aspect-ratio:4/3;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.cr b{font-size:18px;line-height:1.25}.cr span{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);text-align:center;grid-column:1/-1;padding:40px 0}
+.sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(4,8,20,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sbox{width:min(420px,100%);border-radius:32px;padding:20px;background:light-dark(rgba(255,255,255,.96),rgba(18,25,46,.96));border:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(30px) scale(.95);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+.sheet.on .sbox{transform:none}
+.sbox img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.06)}
+.sbox h2{margin:16px 0 12px;font-size:30px;line-height:1.1;text-wrap:balance}
+.sbox dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.sbox dl div{background:var(--landx);border-radius:16px;padding:10px 14px}
+.sbox dt{font-size:13px;color:var(--mute)}.sbox dd{margin:0;font-size:18px;font-weight:600}
+.sclose{display:block;width:100%;margin-top:6px;border:0;background:none;min-height:44px;color:var(--mute)}
+.lm{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 32px));border-radius:26px;padding:8px;z-index:4}
+.lm p{margin:6px 8px 2px;font-size:13px;color:var(--mute);text-align:center}
+#mRes button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:14px;text-align:start;font-size:15px;min-height:44px}
+#mRes button:hover,#mRes button:focus-visible{background:var(--landx)}#mRes img{width:34px;aspect-ratio:4/3;border-radius:5px;object-fit:cover}#mRes span{margin-inline-start:auto;color:var(--mute);font-size:13px}
+.tip{position:absolute;top:0;left:0;z-index:3;pointer-events:none;padding:5px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .15s;transform:translate(-50%,-150%)}.tip.on{opacity:1}
+.x{border:0;background:var(--landx);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;flex:none;align-self:flex-start}
+@media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.fc{border-radius:18px;padding:8px 8px 10px}}
+@media(max-width:600px){.card{padding:16px;border-radius:28px}.opt{min-height:56px;font-size:15px}.sub{display:none}}
+.dots{display:inline-flex;gap:5px;align-items:center}.dots i{width:8px;height:8px;border-radius:50%;background:var(--landx);transition:background .3s,transform .3s}
+.dots i.y{background:var(--ok)}.dots i.n{background:var(--bad)}.dots i.cur{background:none;box-shadow:inset 0 0 0 2px var(--acc);transform:scale(1.2)}
+@media(hover:hover){.opt{position:relative}.opt::after{content:attr(data-k);position:absolute;top:7px;inset-inline-start:11px;font-size:11px;opacity:.45}}
+.snd{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);color:var(--ink)}.snd svg{width:20px;height:20px}.snd[aria-pressed=false]{color:var(--mute)}
+.mrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;flex-wrap:wrap}#v-map .mrow{margin:0}
+.hint{border:1px solid var(--line);background:var(--glass2);border-radius:99px;padding:5px 12px;font-size:13px;min-height:34px;display:inline-flex;align-items:center;gap:6px}.hint svg{width:15px;height:15px}.hint:disabled{opacity:.45;cursor:default}
+.hb{display:none;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--mute);margin-top:6px}.hb.on{display:flex}#v-map .hb{margin:0}.hb img{width:34px;aspect-ratio:4/3;border-radius:5px;object-fit:cover}
+.toast .dist{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:14px;background:var(--landx);font-size:14px}.toast .dist svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.res{text-align:center}.ring{position:relative;width:150px;margin:4px auto}.ring svg{width:100%;display:block;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:10}.rt{stroke:var(--landx)}.rv{stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring>div{position:absolute;inset:0;display:grid;place-content:center}.ring b{direction:ltr;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.ring small{font-size:18px;color:var(--mute);font-weight:500}.ring span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.res h2{font-size:24px;margin:10px 0 2px}.best{margin:0 0 6px;color:var(--mute);font-size:14px}.res h3{font-size:15px;margin:14px 0 8px;text-align:start}
+.miss{display:grid;gap:6px;max-height:30vh;overflow:auto;text-align:start}.miss div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px;border-radius:14px;background:var(--landx)}
+.sbox .miss img{width:44px;aspect-ratio:4/3;border-radius:6px;object-fit:cover;box-shadow:none}.miss b{font-size:15px}.miss span{font-size:13px;color:var(--mute)}
+/* planets */
+body.planets{color-scheme:dark}
+body.planets .chips,body.planets .aur{display:none}
+body.planets header{position:relative;z-index:5}
+body.planets .gl{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(15,21,40,.9)}
+#v-planets{position:fixed;inset:0;padding:0;z-index:0;overflow:hidden}
+#pfig{position:absolute;inset:0;touch-action:manipulation}
+#pcv{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+#pcv.hov{cursor:pointer}
+body:not(.learn) #pcv{opacity:.42;pointer-events:none}
+.ptop{position:absolute;top:calc(var(--hh,84px) + 4px);left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));border-radius:26px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;z-index:2;transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.pt1{flex:1;min-width:0}.pt1 b{display:block;font-size:17px;line-height:1.3}.pt1 span{display:block;font-size:12px;color:var(--mute);line-height:1.45}
+.pt2{display:flex;align-items:center;gap:8px;flex:none}
+.pbtn{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -8px var(--acc)}.pbtn svg{width:18px;height:18px}
+.pt2 .seg button{padding:6px 11px;min-height:32px}
+.pdate{border:1px solid var(--line);background:var(--landx);border-radius:14px;padding:4px 10px;min-height:40px;font-size:12px;color:var(--mute);line-height:1.3;text-align:center;white-space:nowrap}.pdate b{display:block;font-size:13px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pstrip{position:absolute;left:0;right:0;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:6px max(4vw,14px);scrollbar-width:none;z-index:2;justify-content:safe center}
+.pstrip::-webkit-scrollbar{display:none}
+.pc{position:relative;flex:none;display:flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:99px;border:1px solid var(--line);background:rgba(15,21,40,.88);min-height:50px;text-align:start;transition:background .25s,transform .25s cubic-bezier(.2,.9,.3,1.3),border-color .25s}
+.pc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.pc img{width:33px;height:33px;object-fit:contain;flex:none}
+.pc b{display:block;font-size:14px;line-height:1.2;font-weight:600}.pc small{display:block;font-size:11px;color:var(--mute);white-space:nowrap}
+.pc[aria-pressed=true]{background:#1d4fd8;border-color:#5b8cff}.pc[aria-pressed=true] small{color:#cfe0ff}
+.pc .on8{color:#ffc96b}.pc .pn{position:absolute;top:-3px;inset-inline-start:-1px;width:18px;height:18px;border-radius:50%;background:#2f7bff;color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}.pc[aria-pressed=true] .pn{background:#fff;color:#1d4fd8}
+.pinfo{position:absolute;top:calc(var(--hh,84px) + 4px);bottom:calc(150px + env(safe-area-inset-bottom));right:max(2vw,14px);width:350px;border-radius:30px;padding:16px;overflow-y:auto;z-index:3;display:none;scrollbar-width:thin;overscroll-behavior:contain}
+.pinfo.on{display:block;animation:pin .5s cubic-bezier(.2,.9,.25,1.1)}
+@keyframes pin{from{opacity:0;transform:translateX(30px) scale(.97)}}
+#v-planets.open .ptop{left:calc((100% - 370px)/2)}
+.ph{display:flex;align-items:center;gap:12px}
+.ph img{width:76px;height:76px;object-fit:contain;flex:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:pspin .8s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes pspin{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
+.ph div{flex:1}.ph small{display:block;font-size:12px;color:var(--mute)}.ph h2{margin:0;font-size:28px;line-height:1.15}
+.ptag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--landx)}
+.pdesc{font-size:14.5px;line-height:1.75;margin:12px 0}
+.pcmp{display:flex;align-items:flex-end;justify-content:center;gap:22px;padding:14px 12px 10px;border-radius:20px;background:var(--landx);flex-wrap:wrap}
+.pcmp figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.pcmp figure i{display:block;border-radius:50%;box-shadow:inset -6px -6px 14px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+.pcmp p{flex-basis:100%;margin:0;text-align:center;font-size:13px}
+.pdl{margin:12px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pdl div{background:var(--landx);border-radius:16px;padding:8px 12px}.pdl .wide{grid-column:1/-1}
+.pdl dt{font-size:12px;color:var(--mute)}.pdl dd{margin:0;font-size:15px;font-weight:600;line-height:1.4}.pdl dd small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.pnote{display:block;font-size:11px;color:var(--mute);margin-bottom:10px}
+.pcalc{border-radius:20px;padding:12px;background:linear-gradient(135deg,rgba(47,123,255,.18),rgba(24,196,143,.12));border:1px solid var(--line)}
+.pcalc h3{margin:0 0 8px;font-size:14px}
+.pin{display:flex;gap:8px;flex-wrap:wrap}.pin label{flex:1;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);min-width:120px}
+.pin input{width:64px;font:inherit;font-size:15px;color:var(--ink);background:var(--landx);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center;outline:none}.pin input:focus{border-color:var(--acc)}
+.pres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}.pres div{text-align:center;border-radius:14px;background:rgba(0,0,0,.2);padding:8px 4px}
+.pres b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}.pres span{font-size:11.5px;color:var(--mute)}
+.pfact{margin:12px 0 0;padding:12px 14px;border-radius:18px;background:rgba(255,193,61,.1);border:1px solid rgba(255,193,61,.25);font-size:14px;line-height:1.7}.pfact b{color:#ffc96b;display:block;font-size:13px}
+.pnav{display:flex;gap:8px;margin-top:12px}.pnav button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--landx);border-radius:16px;min-height:46px;font-size:13px;padding:4px 8px}.pnav button:disabled{opacity:.35;cursor:default}.pnav img{width:24px;height:24px;object-fit:contain}
+.pq{position:absolute;top:calc(var(--hh,84px) + 4px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:calc(100dvh - var(--hh,84px) - 104px - env(safe-area-inset-bottom));overflow-y:auto;z-index:2}
+.pstage{min-height:150px;display:grid;place-items:center;text-align:center;padding:8px 4px}
+.pstage .ptxt{font-size:clamp(20px,5.2vw,27px);line-height:1.45;font-weight:700;text-wrap:balance;animation:flip .6s cubic-bezier(.2,.9,.25,1.15)}
+.pbig{width:min(170px,40vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.55));animation:pspin .9s cubic-bezier(.2,.9,.25,1.2)}
+.opt.po{display:flex;align-items:center;justify-content:center;gap:8px}.opt.po img{width:32px;height:32px;object-fit:contain;flex:none}
+.reveal img.pi,.sbox .miss img.pi{aspect-ratio:1;object-fit:contain;box-shadow:none;border-radius:0}
+.reveal img.pi{width:56px}
+@media(max-width:760px){
+.ptop{flex-wrap:wrap;padding:8px 12px;gap:6px 10px;border-radius:22px}.pt1{flex-basis:100%}.pt1 span{display:none}.pt1 b{font-size:15px}.pt2{flex:1;justify-content:space-between;gap:6px}.pt2 .seg button{padding:6px 9px}.pdate{padding:3px 8px}
+.pinfo{left:10px;right:10px;width:auto;top:auto;bottom:calc(90px + env(safe-area-inset-bottom));max-height:min(46dvh,calc(100dvh - var(--hh,84px) - 200px));border-radius:26px}#v-planets.open .pstrip{display:none}
+@keyframes pin{from{opacity:0;transform:translateY(40px)}}
+#v-planets.open .ptop{left:50%}
+.pc{padding:4px 12px 4px 5px;min-height:46px}.pc img{width:32px;height:32px}
+}
+/* languages */
+.fcap{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 16px;border-radius:16px;background:rgba(8,13,28,.84);color:#fff;text-align:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);animation:fcap .45s cubic-bezier(.2,.9,.3,1.2);z-index:2}.fcap b{display:block;font-size:17px;line-height:1.3}.fcap span{display:block;font-size:13px;opacity:.88}
+@keyframes fcap{from{opacity:0;transform:translate(-50%,12px)}}
+.fc em,.cr em{font-style:normal;font-size:12px;line-height:1.45;color:light-dark(#2f63d8,#8fb3ff)}
+.cr img{grid-row:span 3}.cr em{grid-column:2}
+/* planets v2 */
+.ptop{width:min(740px,calc(100% - 24px))}
+.pmode{margin-bottom:5px}.pmode button{font-size:13px;padding:6px 13px}.pmode button[aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 6px 16px -6px var(--acc)}
+#v-planets.helix #pfig,#v-planets.helix #pcv{touch-action:none}#v-planets.helix #pcv{cursor:grab}#v-planets.helix #pcv.hov{cursor:pointer}#pcv.drag,#v-planets.helix #pcv.drag{cursor:grabbing}
+#v-planets.deep .pstrip,#v-planets.deep .pinfo,#v-planets.deep .pt2{display:none}#v-planets:not(.deep) .pdeep{display:none}
+.pdeep{position:absolute;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(580px,calc(100% - 24px));border-radius:28px;padding:14px 16px;z-index:2}
+.pdeep.anim{animation:pdin .5s cubic-bezier(.2,.9,.25,1.1)}@keyframes pdin{from{opacity:.25;transform:translate(-50%,12px)}}
+.pdh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.pdd{display:flex;gap:2px}.pdd button{width:22px;height:22px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22) 0 3.5px,transparent 4.5px)}.pdd button[aria-current=true]{background:radial-gradient(circle,var(--acc) 0 5px,transparent 6px)}
+.pdeep h3{margin:2px 0 8px;font-size:22px;line-height:1.25}
+.pdm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pdm div{background:var(--landx);border-radius:14px;padding:7px 12px}.pdm small{display:block;font-size:11.5px;color:var(--mute)}.pdm b{font-size:15px}
+.pdeep p{margin:10px 0 0;font-size:14px;line-height:1.75}
+.pdnav{display:flex;gap:8px;margin-top:12px}.pdnav button{flex:1;min-height:46px;border-radius:16px;border:1px solid var(--line);background:var(--landx);font-weight:600}.pdnav .pri{background:var(--acc);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px var(--acc)}.pdnav button:disabled{opacity:.35;cursor:default}
+.ptabs{display:flex;width:100%;margin:12px 0 4px}.ptabs button{flex:1;padding:7px 4px;font-size:12.5px;white-space:nowrap}
+.ptab{animation:in .35s cubic-bezier(.2,.8,.2,1)}
+.pmi{font-size:13.5px;line-height:1.7;margin:10px 0 0;color:var(--mute)}
+.pcut{display:block;width:100%;max-width:300px;margin:8px auto 0}
+.pleg{display:grid;gap:6px;margin-top:8px}.pleg div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:2px 10px;background:var(--landx);border-radius:14px;padding:8px 12px}.pleg i{grid-row:span 2;width:14px;height:14px;border-radius:50%;margin-top:4px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}.pleg b{font-size:14px}.pleg span{font-size:12.5px;color:var(--mute);line-height:1.5}
+.pml{display:grid;gap:8px;margin-top:10px}.pml div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 12px;align-items:center;background:var(--landx);border-radius:16px;padding:10px 12px}.pml i{grid-row:span 2;width:42px;height:42px;border-radius:50%;box-shadow:inset -6px -6px 12px rgba(0,0,0,.45)}.pml b{font-size:15px}.pml span{font-size:12.5px;color:var(--mute);line-height:1.5}
+.ptl{position:relative;margin:12px 0 0;padding-inline-start:20px;display:grid;gap:10px}.ptl::before{content:"";position:absolute;inset-inline-start:5px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--acc),rgba(47,123,255,.1))}
+.ptl div{position:relative;background:var(--landx);border-radius:16px;padding:9px 12px}.ptl div::before{content:"";position:absolute;inset-inline-start:-19px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+.ptl em{font-style:normal;font-size:12px;font-weight:700;color:#8fb3ff;font-variant-numeric:tabular-nums}.ptl b{display:block;font-size:15px;line-height:1.35}.ptl span{font-size:12.5px;color:var(--mute);line-height:1.55}
+@media(max-width:760px){
+.pt1 #pSub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;margin-top:2px}
+.pmode{display:flex;width:100%;margin-bottom:2px}.pmode button{flex:1;padding:6px 4px;font-size:12.5px}
+.pdeep{padding:12px 14px;border-radius:24px}.pdeep h3{font-size:19px}.pdeep p{font-size:13px;line-height:1.65}.pdm b{font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="load" id="load"><div>يُجهَّز الأطلس… <span id="lp">0%</span><div class="bar"><i id="lb"></i></div></div></div>
+<header>
+  <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+  <div><h1>أطلس</h1><div class="sub">اعرف العالم، علمًا علمًا</div></div>
+  <div class="seg mode" id="lSeg" role="group" aria-label="الوضع"><button data-l="0" aria-pressed="true">اختبار</button><button data-l="1" aria-pressed="false">تعلّم</button></div>
+  <button class="snd" id="sndBtn" aria-pressed="true" aria-label="الأصوات"></button>
+  <div class="stats gl">
+    <div class="stat" title="إجابات صحيحة"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="sOk">0</span><span style="color:var(--mute);font-weight:400">/<span id="sN">0</span></span></div>
+    <div class="stat fire" title="سلسلة الإجابات"><svg viewBox="0 0 24 24" fill="#ff7a3d"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg><span id="sSt">0</span></div>
+  </div>
+</header>
+<div class="chips" id="chips" role="group" aria-label="المنطقة"></div>
+<main>
+  <section class="view" id="v-flags">
+    <div class="lrn lwrap"><div class="lhead"><input class="search" id="fSearch" type="search" placeholder="ابحث عن دولة أو عاصمة أو عملة أو لغة" aria-label="بحث"><span class="count" id="fCount"></span></div><div class="grid" id="fGrid"></div></div>
+    <div class="card gl quiz">
+      <div class="meta"><span>لمن هذا العلم؟</span><span class="dots" id="fQ" aria-label="تقدّم الجولة"></span></div>
+      <div class="stage" id="fStage"></div>
+      <div class="opts" id="fOpts"></div>
+      <button class="next" id="fNext">السؤال التالي</button>
+    </div>
+  </section>
+  <section class="view" id="v-caps">
+    <div class="lrn lwrap"><div class="lhead"><input class="search" id="cSearch" type="search" placeholder="ابحث عن عاصمة أو دولة" aria-label="بحث"><span class="count" id="cCount"></span></div><div class="clist" id="cList"></div></div>
+    <div class="card gl quiz">
+      <div class="meta"><div class="seg" id="cSeg"><button data-d="k2n" aria-pressed="true">العاصمة ← الدولة</button><button data-d="n2k" aria-pressed="false">الدولة ← العاصمة</button></div><span class="dots" id="cQ" aria-label="تقدّم الجولة"></span></div>
+      <div class="stage" style="aspect-ratio:auto;min-height:150px;padding:18px 0"><div><div class="qlab" id="cLab"></div><div class="qtext" id="cText"></div></div></div>
+      <div class="opts" id="cOpts"></div>
+      <div class="reveal" id="cRev"></div>
+      <button class="next" id="cNext">السؤال التالي</button>
+    </div>
+  </section>
+  <section class="view" id="v-map">
+    <div class="fig" id="fig"><canvas id="cv" aria-label="كرة أرضية تفاعلية: اسحب للتدوير واضغط على دولة"></canvas></div>
+    <div class="lm gl lrn"><input class="search" id="mSearch" type="search" placeholder="ابحث عن دولة لتنتقل إليها" aria-label="بحث في الخريطة" autocomplete="off"><div id="mRes"></div><p>اضغط على أي دولة لتعرف اسمها وعاصمتها وعلمها</p></div>
+    <div class="tip" id="tip"></div>
+    <div class="mq gl quiz"><div class="qlab" id="mLab"></div><div class="qtext" id="mText"></div><span class="hb" id="mHintBox"></span>
+      <div class="seg" id="mSeg"><button data-d="n" aria-pressed="true">أين الدولة؟</button><button data-d="k" aria-pressed="false">أين المدينة؟</button></div>
+      <div class="mrow"><span class="dots" id="mQ" aria-label="تقدّم الجولة"></span><button class="hint" id="mHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>تلميح</button></div></div>
+    <div class="zoom gl"><button id="zIn" aria-label="تكبير">+</button><button id="zOut" aria-label="تصغير">−</button><button id="zHome" aria-label="العرض الافتراضي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button></div>
+    <div class="seg vseg gl" id="vSeg" role="group" aria-label="شكل الخريطة"><button data-v="flat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>خريطة</button><button data-v="globe" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>كرة</button></div>
+    <div class="toast gl" id="toast"></div>
+  </section>
+  <section class="view" id="v-planets">
+    <div id="pfig"><canvas id="pcv" aria-label="مجسّم متحرك للمجموعة الشمسية: اضغط على أي كوكب لتعرف معلوماته"></canvas></div>
+    <div class="ptop gl lrn" id="pTop">
+      <div class="pt1"><div class="seg pmode" id="pMode" role="group" aria-label="طريقة العرض"><button data-m="orbit" aria-pressed="true">المدارات</button><button data-m="helix" aria-pressed="false">الحركة الحقيقية</button><button data-m="deep" aria-pressed="false">أعماق الفضاء</button></div><span id="pSub"></span></div>
+      <div class="pt2">
+        <button class="pbtn" id="pPlay" aria-label="إيقاف الحركة"></button>
+        <div class="seg" id="pSpd" role="group" aria-label="سرعة الزمن"><button data-s=".25" aria-pressed="false">بطيء</button><button data-s="1" aria-pressed="true">عادي</button><button data-s="6" aria-pressed="false">سريع</button></div>
+        <button class="pdate" id="pNow" title="العودة إلى مواقع الكواكب اليوم"><b id="pEl"></b><span id="pElS">مواقعها اليوم</span></button>
+      </div>
+    </div>
+    <div class="pstrip lrn" id="pStrip" role="group" aria-label="الكواكب من الأقرب إلى الشمس"></div>
+    <aside class="pinfo gl lrn" id="pInfo" aria-live="polite"></aside>
+    <div class="pdeep gl lrn" id="pDeep" aria-live="polite"><div class="pdh"><span id="pdN"></span><div class="pdd" id="pdDots" role="group" aria-label="محطات الرحلة"></div></div><h3 id="pdT"></h3><div class="pdm" id="pdM"></div><p id="pdF"></p><div class="pdnav"><button id="pdPrev">→ أقرب</button><button id="pdNext" class="pri">أبعد ←</button></div></div>
+    <div class="card gl quiz pq">
+      <div class="meta"><span>اختبار الكواكب</span><span class="dots" id="pQ" aria-label="تقدّم الجولة"></span></div>
+      <div class="pstage" id="pStage"></div>
+      <div class="opts" id="pOpts"></div>
+      <div class="reveal" id="pRev"></div>
+      <button class="next" id="pNext">السؤال التالي</button>
+    </div>
+  </section>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل الدولة"><div class="sbox" id="sBox"></div></div>
+<nav class="gl" aria-label="الأقسام">
+  <button data-t="flags"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4m0 0c4-2 7 2 14 0v10c-7 2-10-2-14 0"/></svg>الأعلام</button>
+  <button data-t="caps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21h16M6 21V10h12v11M3 10l9-6 9 6M10 21v-5h4v5"/></svg>العواصم</button>
+  <button data-t="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>الخريطة</button>
+  <button data-t="planets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><defs><mask id="plm"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle cx="12" cy="12" r="7.2" fill="#000"/><rect x="-4" y="12" width="32" height="16" fill="#fff"/></mask></defs><circle cx="12" cy="12" r="5.4"/><ellipse cx="12" cy="12" rx="10.6" ry="3.3" transform="rotate(-20 12 12)" mask="url(#plm)"/></svg>الكواكب</button>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const C=[{"c":"af","n":"أفغانستان","k":"كابل","r":"as","id":"004","ll":[33,65],"m":"أفغاني","mc":"AFN"},{"c":"ao","n":"أنغولا","k":"لواندا","r":"af","id":"024","ll":[-12.5,18.5],"m":"كوانزا أنغولي","mc":"AOA"},{"c":"al","n":"ألبانيا","k":"تيرانا","r":"eu","id":"008","ll":[41,20],"m":"ليك ألباني","mc":"ALL"},{"c":"ad","n":"أندورا","k":"أندورا لا فيلا","r":"eu","id":"020","ll":[42.5,1.5],"m":"يورو","mc":"EUR"},{"c":"ae","n":"الإمارات","k":"أبوظبي","r":"as","id":"784","ll":[24,54],"m":"درهم إماراتي","mc":"AED"},{"c":"ar","n":"الأرجنتين","k":"بوينس آيرس","r":"am","id":"032","ll":[-34,-64],"m":"بيزو أرجنتيني","mc":"ARS"},{"c":"am","n":"أرمينيا","k":"يريفان","r":"as","id":"051","ll":[40,45],"m":"درام أرميني","mc":"AMD"},{"c":"ag","n":"أنتيغوا وباربودا","k":"سانت جونز","r":"am","id":"028","ll":[17.05,-61.8],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"au","n":"أستراليا","k":"كانبرا","r":"oc","id":"036","ll":[-27,133],"m":"دولار أسترالي","mc":"AUD"},{"c":"at","n":"النمسا","k":"فيينا","r":"eu","id":"040","ll":[47.33333333,13.33333333],"m":"يورو","mc":"EUR"},{"c":"az","n":"أذربيجان","k":"باكو","r":"as","id":"031","ll":[40.5,47.5],"m":"مانات أذربيجاني","mc":"AZN"},{"c":"bi","n":"بوروندي","k":"جيتيغا","r":"af","id":"108","ll":[-3.5,30],"m":"فرنك بوروندي","mc":"BIF"},{"c":"be","n":"بلجيكا","k":"بروكسل","r":"eu","id":"056","ll":[50.83333333,4],"m":"يورو","mc":"EUR"},{"c":"bj","n":"بنين","k":"بورتو نوفو","r":"af","id":"204","ll":[9.5,2.25],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"bf","n":"بوركينا فاسو","k":"واغادوغو","r":"af","id":"854","ll":[13,-2],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"bd","n":"بنغلاديش","k":"دكا","r":"as","id":"050","ll":[24,90],"m":"تاكا بنغلاديشي","mc":"BDT"},{"c":"bg","n":"بلغاريا","k":"صوفيا","r":"eu","id":"100","ll":[43,25],"m":"يورو","mc":"EUR"},{"c":"bh","n":"البحرين","k":"المنامة","r":"as","id":"048","ll":[26,50.55],"m":"دينار بحريني","mc":"BHD"},{"c":"bs","n":"باهاماس","k":"ناساو","r":"am","id":"044","ll":[24.25,-76],"m":"دولار باهامي","mc":"BSD"},{"c":"ba","n":"البوسنة والهرسك","k":"سراييفو","r":"eu","id":"070","ll":[44,18],"m":"مارك بوسني","mc":"BAM"},{"c":"by","n":"بيلاروسيا","k":"مينسك","r":"eu","id":"112","ll":[53,28],"m":"روبل بيلاروسي","mc":"BYN"},{"c":"bz","n":"بليز","k":"بلموبان","r":"am","id":"084","ll":[17.25,-88.75],"m":"دولار بليزي","mc":"BZD"},{"c":"bo","n":"بوليفيا","k":"سوكري","r":"am","id":"068","ll":[-17,-65],"m":"بوليفيانو","mc":"BOB"},{"c":"br","n":"البرازيل","k":"برازيليا","r":"am","id":"076","ll":[-10,-55],"m":"ريال برازيلي","mc":"BRL"},{"c":"bb","n":"باربادوس","k":"بريدجتاون","r":"am","id":"052","ll":[13.16666666,-59.53333333],"m":"دولار باربادوسي","mc":"BBD"},{"c":"bn","n":"بروناي","k":"بندر سري بكاوان","r":"as","id":"096","ll":[4.5,114.66666666],"m":"دولار بروناي","mc":"BND"},{"c":"bt","n":"بوتان","k":"تيمفو","r":"as","id":"064","ll":[27.5,90.5],"m":"نغولترم بوتاني","mc":"BTN"},{"c":"bw","n":"بوتسوانا","k":"غابورون","r":"af","id":"072","ll":[-22,24],"m":"بولا بوتسواني","mc":"BWP"},{"c":"cf","n":"جمهورية أفريقيا الوسطى","k":"بانغي","r":"af","id":"140","ll":[7,21],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"ca","n":"كندا","k":"أوتاوا","r":"am","id":"124","ll":[60,-95],"m":"دولار كندي","mc":"CAD"},{"c":"ch","n":"سويسرا","k":"برن","r":"eu","id":"756","ll":[47,8],"m":"فرنك سويسري","mc":"CHF"},{"c":"cl","n":"تشيلي","k":"سانتياغو","r":"am","id":"152","ll":[-30,-71],"m":"بيزو تشيلي","mc":"CLP"},{"c":"cn","n":"الصين","k":"بكين","r":"as","id":"156","ll":[35,105],"m":"يوان صيني","mc":"CNY"},{"c":"ci","n":"ساحل العاج","k":"ياموسوكرو","r":"af","id":"384","ll":[8,-5],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"cm","n":"الكاميرون","k":"ياوندي","r":"af","id":"120","ll":[6,12],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"cd","n":"الكونغو الديمقراطية","k":"كينشاسا","r":"af","id":"180","ll":[0,25],"m":"فرنك كونغولي","mc":"CDF"},{"c":"cg","n":"الكونغو","k":"برازافيل","r":"af","id":"178","ll":[-1,15],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"co","n":"كولومبيا","k":"بوغوتا","r":"am","id":"170","ll":[4,-72],"m":"بيزو كولومبي","mc":"COP"},{"c":"km","n":"جزر القمر","k":"موروني","r":"af","id":"174","ll":[-12.16666666,44.25],"m":"فرنك قمري","mc":"KMF"},{"c":"cv","n":"الرأس الأخضر","k":"برايا","r":"af","id":"132","ll":[16,-24],"m":"إسكودو الرأس الأخضر","mc":"CVE"},{"c":"cr","n":"كوستاريكا","k":"سان خوسيه","r":"am","id":"188","ll":[10,-84],"m":"كولون كوستاريكي","mc":"CRC"},{"c":"cu","n":"كوبا","k":"هافانا","r":"am","id":"192","ll":[21.5,-80],"m":"بيزو كوبي","mc":"CUP"},{"c":"cy","n":"قبرص","k":"نيقوسيا","r":"eu","id":"196","ll":[35,33],"m":"يورو","mc":"EUR"},{"c":"cz","n":"التشيك","k":"براغ","r":"eu","id":"203","ll":[49.75,15.5],"m":"كرونة تشيكية","mc":"CZK"},{"c":"de","n":"ألمانيا","k":"برلين","r":"eu","id":"276","ll":[51,9],"m":"يورو","mc":"EUR"},{"c":"dj","n":"جيبوتي","k":"جيبوتي","r":"af","id":"262","ll":[11.5,43],"m":"فرنك جيبوتي","mc":"DJF"},{"c":"dm","n":"دومينيكا","k":"روزو","r":"am","id":"212","ll":[15.41666666,-61.33333333],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"dk","n":"الدنمارك","k":"كوبنهاغن","r":"eu","id":"208","ll":[56,10],"m":"كرونة دنماركية","mc":"DKK"},{"c":"do","n":"جمهورية الدومينيكان","k":"سانتو دومينغو","r":"am","id":"214","ll":[19,-70.66666666],"m":"بيزو دومينيكاني","mc":"DOP"},{"c":"dz","n":"الجزائر","k":"الجزائر","r":"af","id":"012","ll":[28,3],"m":"دينار جزائري","mc":"DZD"},{"c":"ec","n":"الإكوادور","k":"كيتو","r":"am","id":"218","ll":[-2,-77.5],"m":"دولار أمريكي","mc":"USD"},{"c":"eg","n":"مصر","k":"القاهرة","r":"af","id":"818","ll":[27,30],"m":"جنيه مصري","mc":"EGP"},{"c":"er","n":"إريتريا","k":"أسمرة","r":"af","id":"232","ll":[15,39],"m":"ناكفا إريتري","mc":"ERN"},{"c":"es","n":"إسبانيا","k":"مدريد","r":"eu","id":"724","ll":[40,-4],"m":"يورو","mc":"EUR"},{"c":"ee","n":"إستونيا","k":"تالين","r":"eu","id":"233","ll":[59,26],"m":"يورو","mc":"EUR"},{"c":"et","n":"إثيوبيا","k":"أديس أبابا","r":"af","id":"231","ll":[8,38],"m":"بير إثيوبي","mc":"ETB"},{"c":"fi","n":"فنلندا","k":"هلسنكي","r":"eu","id":"246","ll":[64,26],"m":"يورو","mc":"EUR"},{"c":"fj","n":"فيجي","k":"سوفا","r":"oc","id":"242","ll":[-18,175],"m":"دولار فيجي","mc":"FJD"},{"c":"fr","n":"فرنسا","k":"باريس","r":"eu","id":"250","ll":[46,2],"m":"يورو","mc":"EUR"},{"c":"fm","n":"ميكرونيسيا","k":"باليكير","r":"oc","id":"583","ll":[6.91666666,158.25],"m":"دولار أمريكي","mc":"USD"},{"c":"ga","n":"الغابون","k":"ليبرفيل","r":"af","id":"266","ll":[-1,11.75],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"gb","n":"المملكة المتحدة","k":"لندن","r":"eu","id":"826","ll":[54,-2],"m":"جنيه إسترليني","mc":"GBP"},{"c":"ge","n":"جورجيا","k":"تبليسي","r":"as","id":"268","ll":[42,43.5],"m":"لاري جورجي","mc":"GEL"},{"c":"gh","n":"غانا","k":"أكرا","r":"af","id":"288","ll":[8,-2],"m":"سيدي غاني","mc":"GHS"},{"c":"gn","n":"غينيا","k":"كوناكري","r":"af","id":"324","ll":[11,-10],"m":"فرنك غيني","mc":"GNF"},{"c":"gm","n":"غامبيا","k":"بانجول","r":"af","id":"270","ll":[13.46666666,-16.56666666],"m":"دالاسي غامبي","mc":"GMD"},{"c":"gw","n":"غينيا بيساو","k":"بيساو","r":"af","id":"624","ll":[12,-15],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"gq","n":"غينيا الاستوائية","k":"مالابو","r":"af","id":"226","ll":[2,10],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"gr","n":"اليونان","k":"أثينا","r":"eu","id":"300","ll":[39,22],"m":"يورو","mc":"EUR"},{"c":"gd","n":"غرينادا","k":"سانت جورجز","r":"am","id":"308","ll":[12.11666666,-61.66666666],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"gt","n":"غواتيمالا","k":"مدينة غواتيمالا","r":"am","id":"320","ll":[15.5,-90.25],"m":"كيتزال غواتيمالي","mc":"GTQ"},{"c":"gy","n":"غيانا","k":"جورج تاون","r":"am","id":"328","ll":[5,-59],"m":"دولار غياني","mc":"GYD"},{"c":"hn","n":"هندوراس","k":"تيغوسيغالبا","r":"am","id":"340","ll":[15,-86.5],"m":"لمبيرا هندوراسي","mc":"HNL"},{"c":"hr","n":"كرواتيا","k":"زغرب","r":"eu","id":"191","ll":[45.16666666,15.5],"m":"يورو","mc":"EUR"},{"c":"ht","n":"هايتي","k":"بورت أو برنس","r":"am","id":"332","ll":[19,-72.41666666],"m":"غورد هايتي","mc":"HTG"},{"c":"hu","n":"المجر","k":"بودابست","r":"eu","id":"348","ll":[47,20],"m":"فورنت مجري","mc":"HUF"},{"c":"id","n":"إندونيسيا","k":"جاكرتا","r":"as","id":"360","ll":[-5,120],"m":"روبية إندونيسية","mc":"IDR"},{"c":"in","n":"الهند","k":"نيودلهي","r":"as","id":"356","ll":[20,77],"m":"روبية هندية","mc":"INR"},{"c":"ie","n":"أيرلندا","k":"دبلن","r":"eu","id":"372","ll":[53,-8],"m":"يورو","mc":"EUR"},{"c":"ir","n":"إيران","k":"طهران","r":"as","id":"364","ll":[32,53],"m":"ريال إيراني","mc":"IRR"},{"c":"iq","n":"العراق","k":"بغداد","r":"as","id":"368","ll":[33,44],"m":"دينار عراقي","mc":"IQD"},{"c":"is","n":"آيسلندا","k":"ريكيافيك","r":"eu","id":"352","ll":[65,-18],"m":"كرونة آيسلندية","mc":"ISK"},{"c":"il","n":"إسرائيل","k":"","r":"as","id":"376","ll":[31.47,35.13],"m":"شيكل","mc":"ILS"},{"c":"it","n":"إيطاليا","k":"روما","r":"eu","id":"380","ll":[42.83333333,12.83333333],"m":"يورو","mc":"EUR"},{"c":"jm","n":"جامايكا","k":"كينغستون","r":"am","id":"388","ll":[18.25,-77.5],"m":"دولار جامايكي","mc":"JMD"},{"c":"jo","n":"الأردن","k":"عمّان","r":"as","id":"400","ll":[31,36],"m":"دينار أردني","mc":"JOD"},{"c":"jp","n":"اليابان","k":"طوكيو","r":"as","id":"392","ll":[36,138],"m":"ين ياباني","mc":"JPY"},{"c":"kz","n":"كازاخستان","k":"أستانا","r":"as","id":"398","ll":[48,68],"m":"تينغ كازاخستاني","mc":"KZT"},{"c":"ke","n":"كينيا","k":"نيروبي","r":"af","id":"404","ll":[1,38],"m":"شلن كيني","mc":"KES"},{"c":"kg","n":"قيرغيزستان","k":"بيشكك","r":"as","id":"417","ll":[41,75],"m":"سوم قيرغيزي","mc":"KGS"},{"c":"kh","n":"كمبوديا","k":"بنوم بنه","r":"as","id":"116","ll":[13,105],"m":"ريال كمبودي","mc":"KHR"},{"c":"ki","n":"كيريباتي","k":"تاراوا","r":"oc","id":"296","ll":[1.41666666,173],"m":"دولار أسترالي","mc":"AUD"},{"c":"kn","n":"سانت كيتس ونيفيس","k":"باستير","r":"am","id":"659","ll":[17.33333333,-62.75],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"kr","n":"كوريا الجنوبية","k":"سول","r":"as","id":"410","ll":[37,127.5],"m":"وون كوري جنوبي","mc":"KRW"},{"c":"xk","n":"كوسوفو","k":"بريشتينا","r":"eu","id":"XK","ll":[42.666667,21.166667],"m":"يورو","mc":"EUR"},{"c":"kw","n":"الكويت","k":"الكويت","r":"as","id":"414","ll":[29.5,45.75],"m":"دينار كويتي","mc":"KWD"},{"c":"la","n":"لاوس","k":"فيينتيان","r":"as","id":"418","ll":[18,105],"m":"كيب لاوسي","mc":"LAK"},{"c":"lb","n":"لبنان","k":"بيروت","r":"as","id":"422","ll":[33.83333333,35.83333333],"m":"ليرة لبنانية","mc":"LBP"},{"c":"lr","n":"ليبيريا","k":"مونروفيا","r":"af","id":"430","ll":[6.5,-9.5],"m":"دولار ليبيري","mc":"LRD"},{"c":"ly","n":"ليبيا","k":"طرابلس","r":"af","id":"434","ll":[25,17],"m":"دينار ليبي","mc":"LYD"},{"c":"lc","n":"سانت لوسيا","k":"كاستريس","r":"am","id":"662","ll":[13.88333333,-60.96666666],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"li","n":"ليختنشتاين","k":"فادوتس","r":"eu","id":"438","ll":[47.26666666,9.53333333],"m":"فرنك سويسري","mc":"CHF"},{"c":"lk","n":"سريلانكا","k":"كولومبو","r":"as","id":"144","ll":[7,81],"m":"روبية سريلانكية","mc":"LKR"},{"c":"ls","n":"ليسوتو","k":"ماسيرو","r":"af","id":"426","ll":[-29.5,28.5],"m":"لوتي ليسوتو","mc":"LSL"},{"c":"lt","n":"ليتوانيا","k":"فيلنيوس","r":"eu","id":"440","ll":[56,24],"m":"يورو","mc":"EUR"},{"c":"lu","n":"لوكسمبورغ","k":"لوكسمبورغ","r":"eu","id":"442","ll":[49.75,6.16666666],"m":"يورو","mc":"EUR"},{"c":"lv","n":"لاتفيا","k":"ريغا","r":"eu","id":"428","ll":[57,25],"m":"يورو","mc":"EUR"},{"c":"ma","n":"المغرب","k":"الرباط","r":"af","id":"504","ll":[32,-5],"m":"درهم مغربي","mc":"MAD"},{"c":"mc","n":"موناكو","k":"موناكو","r":"eu","id":"492","ll":[43.73333333,7.4],"m":"يورو","mc":"EUR"},{"c":"md","n":"مولدوفا","k":"كيشيناو","r":"eu","id":"498","ll":[47,29],"m":"ليو مولدوفي","mc":"MDL"},{"c":"mg","n":"مدغشقر","k":"أنتاناناريفو","r":"af","id":"450","ll":[-20,47],"m":"أرياري مدغشقري","mc":"MGA"},{"c":"mv","n":"جزر المالديف","k":"ماليه","r":"as","id":"462","ll":[3.25,73],"m":"روفيه مالديفية","mc":"MVR"},{"c":"mx","n":"المكسيك","k":"مكسيكو سيتي","r":"am","id":"484","ll":[23,-102],"m":"بيزو مكسيكي","mc":"MXN"},{"c":"mh","n":"جزر مارشال","k":"ماجورو","r":"oc","id":"584","ll":[9,168],"m":"دولار أمريكي","mc":"USD"},{"c":"mk","n":"مقدونيا الشمالية","k":"سكوبيه","r":"eu","id":"807","ll":[41.83333333,22],"m":"دينار مقدوني","mc":"MKD"},{"c":"ml","n":"مالي","k":"باماكو","r":"af","id":"466","ll":[17,-4],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"mt","n":"مالطا","k":"فاليتا","r":"eu","id":"470","ll":[35.83333333,14.58333333],"m":"يورو","mc":"EUR"},{"c":"mm","n":"ميانمار","k":"نايبيداو","r":"as","id":"104","ll":[22,98],"m":"كيات ميانماري","mc":"MMK"},{"c":"me","n":"الجبل الأسود","k":"بودغوريتسا","r":"eu","id":"499","ll":[42.5,19.3],"m":"يورو","mc":"EUR"},{"c":"mn","n":"منغوليا","k":"أولان باتور","r":"as","id":"496","ll":[46,105],"m":"توغروغ منغولي","mc":"MNT"},{"c":"mz","n":"موزمبيق","k":"مابوتو","r":"af","id":"508","ll":[-18.25,35],"m":"متكال موزمبيقي","mc":"MZN"},{"c":"mr","n":"موريتانيا","k":"نواكشوط","r":"af","id":"478","ll":[20,-12],"m":"أوقية موريتانية","mc":"MRU"},{"c":"mu","n":"موريشيوس","k":"بورت لويس","r":"af","id":"480","ll":[-20.28333333,57.55],"m":"روبية موريشيوسية","mc":"MUR"},{"c":"mw","n":"مالاوي","k":"ليلونغوي","r":"af","id":"454","ll":[-13.5,34],"m":"كواشا مالاوي","mc":"MWK"},{"c":"my","n":"ماليزيا","k":"كوالالمبور","r":"as","id":"458","ll":[2.5,112.5],"m":"رينغيت ماليزي","mc":"MYR"},{"c":"na","n":"ناميبيا","k":"ويندهوك","r":"af","id":"516","ll":[-22,17],"m":"دولار ناميبي","mc":"NAD"},{"c":"ne","n":"النيجر","k":"نيامي","r":"af","id":"562","ll":[16,8],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"ng","n":"نيجيريا","k":"أبوجا","r":"af","id":"566","ll":[10,8],"m":"نيرة نيجيرية","mc":"NGN"},{"c":"ni","n":"نيكاراغوا","k":"ماناغوا","r":"am","id":"558","ll":[13,-85],"m":"قرطبة نيكاراغوية","mc":"NIO"},{"c":"nl","n":"هولندا","k":"أمستردام","r":"eu","id":"528","ll":[52.5,5.75],"m":"يورو","mc":"EUR"},{"c":"no","n":"النرويج","k":"أوسلو","r":"eu","id":"578","ll":[62,10],"m":"كرونة نرويجية","mc":"NOK"},{"c":"np","n":"نيبال","k":"كاتماندو","r":"as","id":"524","ll":[28,84],"m":"روبية نيبالية","mc":"NPR"},{"c":"nr","n":"ناورو","k":"يارين","r":"oc","id":"520","ll":[-0.53333333,166.91666666],"m":"دولار أسترالي","mc":"AUD"},{"c":"nz","n":"نيوزيلندا","k":"ويلينغتون","r":"oc","id":"554","ll":[-41,174],"m":"دولار نيوزيلندي","mc":"NZD"},{"c":"om","n":"عُمان","k":"مسقط","r":"as","id":"512","ll":[21,57],"m":"ريال عماني","mc":"OMR"},{"c":"pk","n":"باكستان","k":"إسلام آباد","r":"as","id":"586","ll":[30,70],"m":"روبية باكستانية","mc":"PKR"},{"c":"pa","n":"بنما","k":"مدينة بنما","r":"am","id":"591","ll":[9,-80],"m":"بالبوا بنمي","mc":"PAB"},{"c":"pe","n":"بيرو","k":"ليما","r":"am","id":"604","ll":[-10,-76],"m":"سول بيروفي","mc":"PEN"},{"c":"ph","n":"الفلبين","k":"مانيلا","r":"as","id":"608","ll":[13,122],"m":"بيزو فلبيني","mc":"PHP"},{"c":"pw","n":"بالاو","k":"نغيرولمود","r":"oc","id":"585","ll":[7.5,134.5],"m":"دولار أمريكي","mc":"USD"},{"c":"pg","n":"بابوا غينيا الجديدة","k":"بورت مورسبي","r":"oc","id":"598","ll":[-6,147],"m":"كينا بابوا غينيا الجديدة","mc":"PGK"},{"c":"pl","n":"بولندا","k":"وارسو","r":"eu","id":"616","ll":[52,20],"m":"زلوتي بولندي","mc":"PLN"},{"c":"kp","n":"كوريا الشمالية","k":"بيونغ يانغ","r":"as","id":"408","ll":[40,127],"m":"وون كوري شمالي","mc":"KPW"},{"c":"pt","n":"البرتغال","k":"لشبونة","r":"eu","id":"620","ll":[39.5,-8],"m":"يورو","mc":"EUR"},{"c":"py","n":"باراغواي","k":"أسونسيون","r":"am","id":"600","ll":[-23,-58],"m":"غواراني باراغواي","mc":"PYG"},{"c":"ps","n":"فلسطين","k":"","r":"as","id":"275","ll":[31.9,35.2],"m":"الشيكل والدينار الأردني","mc":"EGP"},{"c":"qa","n":"قطر","k":"الدوحة","r":"as","id":"634","ll":[25.5,51.25],"m":"ريال قطري","mc":"QAR"},{"c":"ro","n":"رومانيا","k":"بوخارست","r":"eu","id":"642","ll":[46,25],"m":"ليو روماني","mc":"RON"},{"c":"ru","n":"روسيا","k":"موسكو","r":"eu","id":"643","ll":[60,100],"m":"روبل روسي","mc":"RUB"},{"c":"rw","n":"رواندا","k":"كيغالي","r":"af","id":"646","ll":[-2,30],"m":"فرنك رواندي","mc":"RWF"},{"c":"sa","n":"السعودية","k":"الرياض","r":"as","id":"682","ll":[25,45],"m":"ريال سعودي","mc":"SAR"},{"c":"sd","n":"السودان","k":"الخرطوم","r":"af","id":"729","ll":[15,30],"m":"جنيه سوداني","mc":"SDG"},{"c":"sn","n":"السنغال","k":"داكار","r":"af","id":"686","ll":[14,-14],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"sg","n":"سنغافورة","k":"سنغافورة","r":"as","id":"702","ll":[1.36666666,103.8],"m":"دولار سنغافوري","mc":"SGD"},{"c":"sb","n":"جزر سليمان","k":"هونيارا","r":"oc","id":"090","ll":[-8,159],"m":"دولار جزر سليمان","mc":"SBD"},{"c":"sl","n":"سيراليون","k":"فريتاون","r":"af","id":"694","ll":[8.5,-11.5],"m":"ليون سيراليوني","mc":"SLE"},{"c":"sv","n":"السلفادور","k":"سان سلفادور","r":"am","id":"222","ll":[13.83333333,-88.91666666],"m":"دولار أمريكي","mc":"USD"},{"c":"sm","n":"سان مارينو","k":"سان مارينو","r":"eu","id":"674","ll":[43.76666666,12.41666666],"m":"يورو","mc":"EUR"},{"c":"so","n":"الصومال","k":"مقديشو","r":"af","id":"706","ll":[10,49],"m":"شلن صومالي","mc":"SOS"},{"c":"rs","n":"صربيا","k":"بلغراد","r":"eu","id":"688","ll":[44,21],"m":"دينار صربي","mc":"RSD"},{"c":"ss","n":"جنوب السودان","k":"جوبا","r":"af","id":"728","ll":[7,30],"m":"جنيه جنوب سوداني","mc":"SSP"},{"c":"st","n":"ساو تومي وبرينسيب","k":"ساو تومي","r":"af","id":"678","ll":[1,7],"m":"دوبرا ساو تومي","mc":"STN"},{"c":"sr","n":"سورينام","k":"باراماريبو","r":"am","id":"740","ll":[4,-56],"m":"دولار سورينامي","mc":"SRD"},{"c":"sk","n":"سلوفاكيا","k":"براتيسلافا","r":"eu","id":"703","ll":[48.66666666,19.5],"m":"يورو","mc":"EUR"},{"c":"si","n":"سلوفينيا","k":"ليوبليانا","r":"eu","id":"705","ll":[46.11666666,14.81666666],"m":"يورو","mc":"EUR"},{"c":"se","n":"السويد","k":"ستوكهولم","r":"eu","id":"752","ll":[62,15],"m":"كرونة سويدية","mc":"SEK"},{"c":"sz","n":"إسواتيني","k":"مبابان","r":"af","id":"748","ll":[-26.5,31.5],"m":"ليلانجيني سوازيلندي","mc":"SZL"},{"c":"sc","n":"سيشل","k":"فيكتوريا","r":"af","id":"690","ll":[-4.58333333,55.66666666],"m":"روبية سيشلية","mc":"SCR"},{"c":"sy","n":"سوريا","k":"دمشق","r":"as","id":"760","ll":[35,38],"m":"ليرة سورية","mc":"SYP"},{"c":"td","n":"تشاد","k":"نجامينا","r":"af","id":"148","ll":[15,19],"m":"فرنك وسط أفريقي","mc":"XAF"},{"c":"tg","n":"توغو","k":"لومي","r":"af","id":"768","ll":[8,1.16666666],"m":"فرنك غرب أفريقي","mc":"XOF"},{"c":"th","n":"تايلاند","k":"بانكوك","r":"as","id":"764","ll":[15,100],"m":"بات تايلاندي","mc":"THB"},{"c":"tj","n":"طاجيكستان","k":"دوشنبه","r":"as","id":"762","ll":[39,71],"m":"سوموني طاجيكي","mc":"TJS"},{"c":"tm","n":"تركمانستان","k":"عشق آباد","r":"as","id":"795","ll":[40,60],"m":"مانات تركمانستاني","mc":"TMT"},{"c":"tl","n":"تيمور الشرقية","k":"ديلي","r":"as","id":"626","ll":[-8.83333333,125.91666666],"m":"دولار أمريكي","mc":"USD"},{"c":"to","n":"تونغا","k":"نوكو ألوفا","r":"oc","id":"776","ll":[-20,-175],"m":"بانغا تونغي","mc":"TOP"},{"c":"tt","n":"ترينيداد وتوباغو","k":"بورت أوف سبين","r":"am","id":"780","ll":[11,-61],"m":"دولار ترينيداد وتوباغو","mc":"TTD"},{"c":"tn","n":"تونس","k":"تونس","r":"af","id":"788","ll":[34,9],"m":"دينار تونسي","mc":"TND"},{"c":"tr","n":"تركيا","k":"أنقرة","r":"as","id":"792","ll":[39,35],"m":"ليرة تركية","mc":"TRY"},{"c":"tv","n":"توفالو","k":"فونافوتي","r":"oc","id":"798","ll":[-8,178],"m":"دولار أسترالي","mc":"AUD"},{"c":"tw","n":"تايوان","k":"تايبيه","r":"as","id":"158","ll":[23.5,121],"m":"دولار تايواني جديد","mc":"TWD"},{"c":"tz","n":"تانزانيا","k":"دودوما","r":"af","id":"834","ll":[-6,35],"m":"شلن تنزاني","mc":"TZS"},{"c":"ug","n":"أوغندا","k":"كمبالا","r":"af","id":"800","ll":[1,32],"m":"شلن أوغندي","mc":"UGX"},{"c":"ua","n":"أوكرانيا","k":"كييف","r":"eu","id":"804","ll":[49,32],"m":"هريفنيا أوكرانية","mc":"UAH"},{"c":"uy","n":"الأوروغواي","k":"مونتيفيديو","r":"am","id":"858","ll":[-33,-56],"m":"بيزو أوروغواياني","mc":"UYU"},{"c":"us","n":"الولايات المتحدة","k":"واشنطن","r":"am","id":"840","ll":[38,-97],"m":"دولار أمريكي","mc":"USD"},{"c":"uz","n":"أوزبكستان","k":"طشقند","r":"as","id":"860","ll":[41,64],"m":"سوم أوزبكي","mc":"UZS"},{"c":"va","n":"الفاتيكان","k":"الفاتيكان","r":"eu","id":"336","ll":[41.9,12.45],"m":"يورو","mc":"EUR"},{"c":"vc","n":"سانت فينسنت والغرينادين","k":"كينغستاون","r":"am","id":"670","ll":[13.25,-61.2],"m":"دولار شرق الكاريبي","mc":"XCD"},{"c":"ve","n":"فنزويلا","k":"كاراكاس","r":"am","id":"862","ll":[8,-66],"m":"بوليفار فنزويلي","mc":"VES"},{"c":"vn","n":"فيتنام","k":"هانوي","r":"as","id":"704","ll":[16.16666666,107.83333333],"m":"دونغ فيتنامي","mc":"VND"},{"c":"vu","n":"فانواتو","k":"بورت فيلا","r":"oc","id":"548","ll":[-16,167],"m":"فاتو فانواتي","mc":"VUV"},{"c":"ws","n":"ساموا","k":"آبيا","r":"oc","id":"882","ll":[-13.58333333,-172.33333333],"m":"تالا ساموي","mc":"WST"},{"c":"ye","n":"اليمن","k":"صنعاء","r":"as","id":"887","ll":[15,48],"m":"ريال يمني","mc":"YER"},{"c":"za","n":"جنوب أفريقيا","k":"بريتوريا","r":"af","id":"710","ll":[-29,24],"m":"راند جنوب أفريقي","mc":"ZAR"},{"c":"zm","n":"زامبيا","k":"لوساكا","r":"af","id":"894","ll":[-15,30],"m":"كواشا زامبي","mc":"ZMW"},{"c":"zw","n":"زيمبابوي","k":"هراري","r":"af","id":"716","ll":[-20,30],"m":"ذهب زيمبابوي","mc":"ZWG"}];
+const LG={af:'الباشتو، الدارية',ao:'البرتغالية',al:'الألبانية',ad:'الكتالونية',ae:'العربية',ar:'الإسبانية',am:'الأرمنية',ag:'الإنجليزية',au:'الإنجليزية',at:'الألمانية',az:'الأذربيجانية',bi:'الكيروندية، الفرنسية، الإنجليزية',be:'الهولندية، الفرنسية، الألمانية',bj:'الفرنسية',bf:'الموسية، الديولا، الفولانية، الفرنسية',bd:'البنغالية',bg:'البلغارية',bh:'العربية',bs:'الإنجليزية',ba:'البوسنية، الكرواتية، الصربية',by:'البيلاروسية، الروسية',bz:'الإنجليزية',bo:'الإسبانية، الكيتشوا، الأيمارا',br:'البرتغالية',bb:'الإنجليزية',bn:'الملايوية',bt:'الدزونخا',bw:'الإنجليزية، التسوانية',cf:'السانغو، الفرنسية',ca:'الإنجليزية، الفرنسية',ch:'الألمانية، الفرنسية، الإيطالية، الرومانشية',cl:'الإسبانية',cn:'الصينية (الماندرين)',ci:'الفرنسية',cm:'الفرنسية، الإنجليزية',cd:'الفرنسية',cg:'الفرنسية',co:'الإسبانية',km:'القمرية، العربية، الفرنسية',cv:'البرتغالية',cr:'الإسبانية',cu:'الإسبانية',cy:'اليونانية، التركية',cz:'التشيكية',de:'الألمانية',dj:'العربية، الفرنسية',dm:'الإنجليزية',dk:'الدنماركية',do:'الإسبانية',dz:'العربية، الأمازيغية',ec:'الإسبانية',eg:'العربية',er:'التغرينية، العربية، الإنجليزية',es:'الإسبانية',ee:'الإستونية',et:'الأمهرية، الأورومية، التغرينية، الصومالية، العفرية',fi:'الفنلندية، السويدية',fj:'الإنجليزية، الفيجية، الهندية الفيجية',fr:'الفرنسية',fm:'الإنجليزية',ga:'الفرنسية',gb:'الإنجليزية',ge:'الجورجية',gh:'الإنجليزية',gn:'الفرنسية',gm:'الإنجليزية',gw:'البرتغالية',gq:'الإسبانية، الفرنسية، البرتغالية',gr:'اليونانية',gd:'الإنجليزية',gt:'الإسبانية',gy:'الإنجليزية',hn:'الإسبانية',hr:'الكرواتية',ht:'الكريولية الهايتية، الفرنسية',hu:'المجرية',id:'الإندونيسية',in:'الهندية، الإنجليزية',ie:'الأيرلندية، الإنجليزية',ir:'الفارسية',iq:'العربية، الكردية',is:'الآيسلندية',il:'العبرية',it:'الإيطالية',jm:'الإنجليزية',jo:'العربية',jp:'اليابانية',kz:'الكازاخية، الروسية',ke:'السواحيلية، الإنجليزية',kg:'القيرغيزية، الروسية',kh:'الخميرية',ki:'الإنجليزية، الكيريباتية',kn:'الإنجليزية',kr:'الكورية',xk:'الألبانية، الصربية',kw:'العربية',la:'اللاوية',lb:'العربية',lr:'الإنجليزية',ly:'العربية',lc:'الإنجليزية',li:'الألمانية',lk:'السنهالية، التاميلية',ls:'السوتوية، الإنجليزية',lt:'الليتوانية',lu:'اللوكسمبورغية، الفرنسية، الألمانية',lv:'اللاتفية',ma:'العربية، الأمازيغية',mc:'الفرنسية',md:'الرومانية',mg:'الملغاشية، الفرنسية',mv:'الديفيهية',mx:'الإسبانية',mh:'المارشالية، الإنجليزية',mk:'المقدونية، الألبانية',ml:'البامبارية ولغات وطنية أخرى',mt:'المالطية، الإنجليزية',mm:'البورمية',me:'المونتينيغرية',mn:'المنغولية',mz:'البرتغالية',mr:'العربية',mu:'الإنجليزية، الفرنسية، الكريولية',mw:'الإنجليزية، التشيتشيوا',my:'الملايوية',na:'الإنجليزية',ne:'الهوسا، الفرنسية',ng:'الإنجليزية',ni:'الإسبانية',nl:'الهولندية',no:'النرويجية',np:'النيبالية',nr:'الناورية، الإنجليزية',nz:'الإنجليزية، الماورية',om:'العربية',pk:'الأردية، الإنجليزية',pa:'الإسبانية',pe:'الإسبانية، الكيتشوا، الأيمارا',ph:'الفلبينية، الإنجليزية',pw:'البالاوية، الإنجليزية',pg:'التوك بيسين، الإنجليزية، الهيري موتو',pl:'البولندية',kp:'الكورية',pt:'البرتغالية',py:'الإسبانية، الغوارانية',ps:'العربية',qa:'العربية',ro:'الرومانية',ru:'الروسية',rw:'الكينيارواندية، الفرنسية، الإنجليزية، السواحيلية',sa:'العربية',sd:'العربية، الإنجليزية',sn:'الفرنسية',sg:'الإنجليزية، الملايوية، الصينية، التاميلية',sb:'الإنجليزية',sl:'الإنجليزية',sv:'الإسبانية',sm:'الإيطالية',so:'الصومالية، العربية',rs:'الصربية',ss:'الإنجليزية',st:'البرتغالية',sr:'الهولندية',sk:'السلوفاكية',si:'السلوفينية',se:'السويدية',sz:'السواتية، الإنجليزية',sc:'الكريولية السيشلية، الإنجليزية، الفرنسية',sy:'العربية',td:'العربية، الفرنسية',tg:'الفرنسية',th:'التايلاندية',tj:'الطاجيكية',tm:'التركمانية',tl:'التيتومية، البرتغالية',to:'التونغية، الإنجليزية',tt:'الإنجليزية',tn:'العربية',tr:'التركية',tv:'التوفالية، الإنجليزية',tw:'الصينية (الماندرين)',tz:'السواحيلية، الإنجليزية',ug:'الإنجليزية، السواحيلية',ua:'الأوكرانية',uy:'الإسبانية',us:'الإنجليزية',uz:'الأوزبكية',va:'الإيطالية، اللاتينية',vc:'الإنجليزية',ve:'الإسبانية',vn:'الفيتنامية',vu:'البيسلامية، الإنجليزية، الفرنسية',ws:'الساموية، الإنجليزية',ye:'العربية',za:'الزولو، الخوسا، الأفريكانية، الإنجليزية وغيرها (12 لغة)',zm:'الإنجليزية',zw:'الإنجليزية، الشونا، النديبيلية وغيرها'};
+C.forEach(c=>c.lg=LG[c.c]||'—');
+const $=s=>document.getElementById(s);
+const REG=[['all','كل العالم'],['as','آسيا'],['af','أفريقيا'],['eu','أوروبا'],['am','الأمريكتان'],['oc','أوقيانوسيا']];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('atlas.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('atlas.'+k,JSON.stringify(v))}catch{}}};
+const S={tab:'flags',region:store.get('region','all'),ok:0,n:0,st:0,flags:{},caps:'k2n',mapq:'n'};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const urls={};
+const flag=c=>urls[c]||(urls[c]=URL.createObjectURL(new Blob([S.flags[c]],{type:'image/svg+xml'})));
+const decks={};
+function draw1(key,filter){const k=key+S.region;let d=decks[k];if(!d||!d.length){d=decks[k]=shuf(C.filter(x=>(S.region==='all'||x.r===S.region)&&filter(x)))}return d.pop()}
+function opts(q,filter){const same=shuf(C.filter(x=>x!==q&&x.r===q.r&&filter(x)));const pool=same.length>=3?same:shuf(C.filter(x=>x!==q&&filter(x)));return shuf([q,...pool.slice(0,3)])}
+function score(ok){S.n++;if(ok){S.ok++;S.st++}else S.st=0;$('sOk').textContent=S.ok;$('sN').textContent=S.n;$('sSt').textContent=S.st;const p=$('sSt').parentElement;p.animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.2,.9,.3,1.4)'})}
+function burst(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.style.left=r.left+r.width/2+'px';b.style.top=r.top+r.height/2+'px';const cs=['#18c48f','#2f7bff','#ffc23d','#ff5d8f','#7be0ff'];
+b.innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.28+Math.random()*.3,d=70+Math.random()*90;return `<i style="background:${cs[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px"></i>`}).join('');document.body.appendChild(b);setTimeout(()=>b.remove(),1000)}
+let timer;
+function answerBtns(box,q,pick,btn,onDone){clearTimeout(timer);const ok=pick===q;box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const c=C[b.dataset.i];if(c===q)b.classList.add('ok');else if(b===btn)b.classList.add('bad');else b.classList.add('dim')});score(ok);if(ok)burst(btn);onDone(ok)}
+
+// rounds of 10, sounds
+const RL=10,RD={f:{a:[],m:[]},c:{a:[],m:[]},m:{a:[],m:[]},p:{a:[],m:[]}};let onClose=null;
+function dots(k){const a=RD[k].a;$({f:'fQ',c:'cQ',m:'mQ',p:'pQ'}[k]).innerHTML=Array.from({length:RL},(_,i)=>'<i class="'+(i<a.length?(a[i]?'y':'n'):i===a.length?'cur':'')+'"></i>').join('')}
+function tally(k,ok,q){const d=RD[k];if(d.a.length>=RL)return;d.a.push(ok);if(!ok)d.m.push(q);dots(k);snd(ok?'ok':'bad')}
+const rDone=k=>RD[k].a.length>=RL;
+function adv(k,fn){if(rDone(k))results(k,fn);else fn()}
+function results(k,fn){clearTimeout(timer);const d=RD[k],ok=d.a.filter(Boolean).length,best=Math.max(store.get('best.'+k,0),ok);store.set('best.'+k,best);
+const L={f:'الأعلام',c:'العواصم',m:'الخريطة',p:'الكواكب'}[k],msg=ok===RL?'علامة كاملة! أداء مثالي':ok>=8?'ممتاز! أنت قريب من الكمال':ok>=5?'جيد، واصل التدريب':'بداية جيدة، جرّب وضع التعلّم ثم عد',CL=2*Math.PI*52,u=[...new Set(d.m)];
+$('sBox').innerHTML=`<div class="res"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rv" style="stroke:${ok>=8?'var(--ok)':'var(--acc)'};stroke-dasharray:${CL};stroke-dashoffset:${CL}" data-o="${CL*(1-ok/RL)}"/></svg><div><b>${ok}<small>/${RL}</small></b><span>جولة ${L}</span></div></div>
+<h2>${msg}</h2><p class="best">أفضل نتيجة لك: ${best} من ${RL}</p>${u.length?'<h3>راجع أخطاءك</h3><div class="miss">'+u.map(c=>`<div><img alt=""${c.pic?' class="pi"':''} src="${c.pic||flag(c.c)}"><b>${esc(c.n)}</b><span>${esc(c.k||'')}</span></div>`).join('')+'</div>':''}<button class="next on" id="rAgain">جولة جديدة</button></div>`;
+onClose=()=>{d.a=[];d.m=[];dots(k);fn()};$('sheet').classList.add('on');$('rAgain').onclick=()=>closeSheet();$('rAgain').focus();
+requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=$('sBox').querySelector('.rv');if(v)v.style.strokeDashoffset=v.dataset.o}));if(ok>=8){setTimeout(()=>snd('win'),200);burst($('sBox').querySelector('.ring'))}}
+let AC=null,mute=store.get('mute',false);
+function snd(t){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const N={ok:[660,990],bad:[247,185],win:[523,659,784,1047]}[t],now=AC.currentTime;
+N.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),st=now+i*(t==='win'?.12:.085);o.type=t==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(t==='bad'?.12:.1,st+.012);g.gain.exponentialRampToValueAtTime(.0001,st+(t==='win'?.5:.26));o.connect(g).connect(AC.destination);o.start(st);o.stop(st+.55)})}catch(e){}}
+const SON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',SOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>';
+function setMute(m){mute=m;store.set('mute',m);$('sndBtn').innerHTML=m?SOFF:SON;$('sndBtn').setAttribute('aria-pressed',!m);$('sndBtn').title=m?'تشغيل الأصوات':'كتم الأصوات'}
+$('sndBtn').onclick=()=>{setMute(!mute);snd('ok')};setMute(mute);
+addEventListener('keydown',e=>{if(S.learn||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea')||$('sheet').classList.contains('on'))return;
+const isAct=e.key==='Enter'||e.key===' ';if(isAct&&e.target.closest('button'))return;const ar='١٢٣٤'.indexOf(e.key),n=ar>=0?ar+1:+e.key;
+const QB={flags:['fOpts','fNext'],caps:['cOpts','cNext'],planets:['pOpts','pNext']}[S.tab];if(QB){const nx=$(QB[1]);if(n>=1&&n<=4){const b=$(QB[0]).querySelectorAll('.opt')[n-1];if(b&&!b.disabled){b.click();e.preventDefault()}}else if(isAct&&nx.classList.contains('on')){nx.click();e.preventDefault()}}
+else if(S.tab==='map'&&isAct){const b=$('toast').classList.contains('on')&&$('toast').querySelector('.next');if(b){b.click();e.preventDefault()}}});
+
+// flags
+let fq,fCount=0;
+function nextFlag(){fq=draw1('f',()=>true);dots('f');$('fNext').textContent='السؤال التالي';$('fStage').innerHTML=`<img class="flag" alt="علم دولة" src="${flag(fq.c)}">`;
+const o=opts(fq,()=>true);$('fOpts').innerHTML=o.map((c,i)=>`<button class="opt" data-k="${i+1}" data-i="${C.indexOf(c)}">${esc(c.n)}</button>`).join('');$('fNext').classList.remove('on')}
+$('fOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;answerBtns($('fOpts'),fq,C[b.dataset.i],b,ok=>{tally('f',ok,fq);$('fStage').insertAdjacentHTML('beforeend',`<div class="fcap"><b>${esc(fq.n)}</b><span>${fq.k?'العاصمة: '+esc(fq.k)+' · ':''}اللغة: ${esc(fq.lg)}</span></div>`);$('fNext').textContent=rDone('f')?'عرض النتيجة':'السؤال التالي';$('fNext').classList.add('on');if(ok)timer=setTimeout(()=>adv('f',nextFlag),1300)})};
+$('fNext').onclick=()=>{clearTimeout(timer);adv('f',nextFlag)};
+
+// capitals
+let cq,cCount=0;const hasK=x=>!!x.k;
+function nextCap(){cq=draw1('c',hasK);dots('c');$('cNext').textContent='السؤال التالي';const k2n=S.caps==='k2n';
+$('cLab').textContent=k2n?'هذه العاصمة لأي دولة؟':'ما عاصمة';$('cText').textContent=k2n?cq.k:cq.n+'؟';$('cText').style.animation='none';$('cText').offsetWidth;$('cText').style.animation='';
+const o=opts(cq,hasK);$('cOpts').innerHTML=o.map((c,i)=>`<button class="opt" data-k="${i+1}" data-i="${C.indexOf(c)}">${esc(k2n?c.n:c.k)}</button>`).join('');$('cRev').classList.remove('on');$('cNext').classList.remove('on')}
+$('cOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;answerBtns($('cOpts'),cq,C[b.dataset.i],b,ok=>{
+$('cRev').innerHTML=`<img alt="" src="${flag(cq.c)}"><div><b>${esc(cq.k)} · ${esc(cq.n)}</b><span>${ok?'إجابة صحيحة، أحسنت!':'الإجابة الصحيحة: '+esc(S.caps==='k2n'?cq.n:cq.k)}</span><span>العملة: ${esc(cq.m)} · اللغة: ${esc(cq.lg)}</span></div>`;$('cRev').classList.add('on');tally('c',ok,cq);$('cNext').textContent=rDone('c')?'عرض النتيجة':'السؤال التالي';$('cNext').classList.add('on');if(ok)timer=setTimeout(()=>adv('c',nextCap),1700)})};
+$('cNext').onclick=()=>{clearTimeout(timer);adv('c',nextCap)};
+$('cSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.caps=b.dataset.d;[...$('cSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));nextCap()};
+
+// region chips
+$('chips').innerHTML=REG.map(([k,l])=>`<button class="chip" data-r="${k}" aria-pressed="${k===S.region}">${l}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.region=b.dataset.r;store.set('region',S.region);[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));clearTimeout(timer);if(S.ready){nextFlag();nextCap();nextMap();renderLearn();if(S.learn)home()}};
+
+// map
+const cv=$('cv'),ctx=cv.getContext('2d'),fig=$('fig');
+let W=0,H=0,dpr=1,feats=[],lo=null,hi=null,smalls=[],rot=[-30,-20,0],zoom=1.1,auto=true,dirty=true,anim=null,hov=null,mRight=null,mWrong=null,mq=null,mLock=false,pulse=0,vel=[0,0],cyF=.57,flat=store.get('flat',true),base=null,baseOk=false,lastMove=0,mouse=null,down=null;
+let baseKey='',bk=1,bpx=0,bpy=0,baseValid=false,fk=1,fpx=0,fpy=0,s0=1,t0=[0,0],cX=0,cY=0,hw=0,hh=0;
+const proj=d3.geoOrthographic().clipAngle(90).precision(.7),fproj=d3.geoNaturalEarth1(),fbase=d3.geoNaturalEarth1(),grat=d3.geoGraticule10(),SPH={type:'Sphere'};
+const P=()=>flat?fproj:proj;
+let col={};
+function readCol(){const s=getComputedStyle(document.documentElement);['oc1','oc2','land','landx','bord','hov','ink','bg'].forEach(k=>col[k]=s.getPropertyValue('--'+k).trim());const t=document.createElement('i');document.body.appendChild(t);for(const k in col){t.style.color=col[k];col[k]=getComputedStyle(t).color}t.remove();baseOk=false;baseValid=false;dirty=true}
+function size(){const r=fig.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;baseValid=false;
+const top=Math.min(74,H*.16),bot=Math.min(100,H*.17);fbase.fitExtent([[12,top],[W-12,H-bot]],SPH);s0=fbase.scale();t0=fbase.translate();const b=d3.geoPath(fbase).bounds(SPH);cX=(b[0][0]+b[1][0])/2;cY=(b[0][1]+b[1][1])/2;hw=(b[1][0]-b[0][0])/2;hh=(b[1][1]-b[0][1])/2;clampF(SL());applyF();baseOk=false;dirty=true}
+const roF=new ResizeObserver(size);roF.observe(fig);
+const SL=()=>Math.min(1,(fk-1)*1.5)*150;
+function clampF(sl){fk=Math.max(1,Math.min(14,fk));const mx=(fk-1)*hw+sl,my=(fk-1)*hh+sl;fpx=Math.max(-mx,Math.min(mx,fpx));fpy=Math.max(-my,Math.min(my,fpy))}
+function applyF(){fproj.scale(s0*fk).translate([(t0[0]-cX)*fk+cX+fpx,(t0[1]-cY)*fk+cY+fpy])}
+function zoomAt(sx,sy,k){const px=(sx-cX-fpx)/fk,py=(sy-cY-fpy)/fk;fk=Math.max(1,Math.min(14,k));fpx=sx-cX-px*fk;fpy=sy-cY-py*fk;clampF(SL());applyF();lastMove=performance.now();baseOk=false;dirty=true}
+const R=()=>Math.min(W,H*.95)*.38*zoom;
+function layer(c,pp,set){const pa=d3.geoPath(pp,c);c.beginPath();pa(set.unk);c.fillStyle=col.landx;c.fill();c.beginPath();pa(set.kn);c.fillStyle=col.land;c.fill();c.beginPath();pa(set.mesh);c.strokeStyle=col.bord;c.lineWidth=flat?Math.min(1.2,.6+fk*.08):.7;c.stroke()}
+function backdrop(c,useHi){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);const pp=P(),pa=d3.geoPath(pp,c);let g;
+if(flat){applyF();g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,col.oc1);g.addColorStop(1,col.oc2)}
+else{proj.scale(R()).translate([W/2,H*cyF]).rotate(rot);const [x,y]=proj.translate(),r=proj.scale();
+const gl=c.createRadialGradient(x,y,r*.9,x,y,r*1.22);gl.addColorStop(0,'rgba(80,150,255,.33)');gl.addColorStop(1,'rgba(80,150,255,0)');c.fillStyle=gl;c.beginPath();c.arc(x,y,r*1.22,0,7);c.fill();
+g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,col.oc1);g.addColorStop(1,col.oc2)}
+c.fillStyle=g;c.beginPath();pa(SPH);c.fill();
+c.beginPath();pa(grat);c.strokeStyle=col.bord;c.globalAlpha=.3;c.lineWidth=.5;c.stroke();c.globalAlpha=1;
+layer(c,pp,useHi?hi:lo);c.beginPath();pa(SPH);c.strokeStyle=flat?col.bord:'rgba(255,255,255,.18)';c.lineWidth=1;c.stroke();
+if(S.learn&&useHi)labels(c,pp)}
+function visFn(){if(flat)return ()=>true;const ctr=proj.invert(proj.translate());return f=>d3.geoDistance(f.ce,ctr)<1.45}
+function labels(c,pp){const vis=visFn(),pa=d3.geoPath(pp),boxes=[];c.font='500 12px "Readex Pro",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+feats.filter(f=>f.cc&&vis(f)).sort((a,b)=>b.area-a.area).forEach(f=>{const w=flat?(()=>{const b=pa.bounds(f);return b[1][0]-b[0][0]})():2*Math.sqrt(f.area/Math.PI)*proj.scale();if(!(w>46)||w>W*1.5)return;const p=pp(f.ce);if(!p||p[0]<0||p[0]>W||p[1]<0||p[1]>H)return;const tw=c.measureText(f.cc.n).width;if(tw>w*1.3)return;
+const bx=[p[0]-tw/2-3,p[1]-9,p[0]+tw/2+3,p[1]+9];if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))return;boxes.push(bx);
+c.strokeStyle=col.land;c.lineWidth=3.5;c.strokeText(f.cc.n,p[0],p[1]);c.fillStyle=col.ink;c.globalAlpha=.78;c.fillText(f.cc.n,p[0],p[1]);c.globalAlpha=1})}
+function overlay(){const pp=P(),pa=d3.geoPath(pp,ctx),vis=visFn();ctx.setTransform(dpr,0,0,dpr,0,0);
+const hl=(f,cl,a=1)=>{if(!f)return;ctx.globalAlpha=a;ctx.beginPath();pa(f);ctx.fillStyle=cl;ctx.fill();ctx.globalAlpha=1};
+if(hov&&(!mLock||S.learn)&&hov!==mRight)hl(hov,col.hov,.9);hl(mWrong,'#ff5468');hl(mRight,'#18c48f');
+smalls.forEach(f=>{if(!vis(f))return;const p=pp(f.ce);const on=f===mRight?'#18c48f':f===mWrong?'#ff5468':f===hov?col.hov:null;ctx.beginPath();ctx.arc(p[0],p[1],on?6:3.4,0,7);ctx.fillStyle=on||col.land;ctx.fill();ctx.strokeStyle=on?'#fff':col.bord;ctx.lineWidth=1.2;ctx.stroke()});
+if(mRight&&vis(mRight)){const p=pp(mRight.ce);for(const o of [0,.5]){const s=(pulse+o)%1;ctx.beginPath();ctx.arc(p[0],p[1],6+s*38,0,7);ctx.strokeStyle='rgba(24,196,143,'+(1-s)*.9+')';ctx.lineWidth=2.5;ctx.stroke()}}
+ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.4;[mWrong,mRight].forEach(f=>{if(f){ctx.beginPath();pa(f);ctx.stroke()}});if(mLock||sel){const ps=f=>vis(f)?pp(f.ce):null;tag(mWrong,ps,'#ff5468');tag(mRight,ps,'#11a97b')}}
+let FP=null;
+function buildFP(){const g=d3.geoPath(fbase),P2=x=>new Path2D(g(x)||'');feats.forEach(f=>{f.p2=null;f.bp=fbase(f.ce)});
+FP={key:W+'x'+H,sph:P2(SPH),grat:P2(grat),kn:P2(hi.kn),unk:P2(hi.unk),mesh:P2(hi.mesh),lab:feats.filter(f=>f.cc).sort((a,b)=>b.area-a.area).map(f=>{const b=g.bounds(f);return {f,w:b[1][0]-b[0][0]}})}}
+const fp2=f=>f.p2||(f.p2=new Path2D(d3.geoPath(fbase)(f)||''));
+function drawFlat(){if(!FP||FP.key!==W+'x'+H)buildFP();applyF();const ox=cX*(1-fk)+fpx,oy=cY*(1-fk)+fpy,S2=p=>[p[0]*fk+ox,p[1]*fk+oy];
+ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr*fk,0,0,dpr*fk,dpr*ox,dpr*oy);
+const g=ctx.createLinearGradient(0,-oy/fk,0,(H-oy)/fk);g.addColorStop(0,col.oc1);g.addColorStop(1,col.oc2);ctx.fillStyle=g;ctx.fill(FP.sph);
+ctx.globalAlpha=.3;ctx.strokeStyle=col.bord;ctx.lineWidth=.5/fk;ctx.stroke(FP.grat);ctx.globalAlpha=1;
+ctx.fillStyle=col.landx;ctx.fill(FP.unk);ctx.fillStyle=col.land;ctx.fill(FP.kn);
+const hl=(f,c,a=1)=>{if(!f)return;ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill(fp2(f));ctx.globalAlpha=1};
+if(hov&&(!mLock||S.learn)&&hov!==mRight)hl(hov,col.hov,.9);hl(mWrong,'#ff5468');hl(mRight,'#18c48f');
+ctx.strokeStyle=col.bord;ctx.lineWidth=Math.min(1.2,.6+fk*.08)/fk;ctx.stroke(FP.mesh);ctx.lineWidth=1/fk;ctx.stroke(FP.sph);ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.6/fk;[mWrong,mRight].forEach(f=>{if(f)ctx.stroke(fp2(f))});
+ctx.setTransform(dpr,0,0,dpr,0,0);
+if(S.learn){ctx.font='500 12px "Readex Pro",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';const boxes=[];
+for(const L of FP.lab){const w=L.w*fk;if(!(w>34)||w>W*1.5)continue;const [x,y]=S2(L.f.bp);if(x<0||x>W||y<0||y>H)continue;const tw=L.tw||(L.tw=ctx.measureText(L.f.cc.n).width);if(tw>w*1.4)continue;
+const bx=[x-tw/2-3,y-9,x+tw/2+3,y+9];if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;boxes.push(bx);
+ctx.strokeStyle=col.land;ctx.lineWidth=3.5;ctx.strokeText(L.f.cc.n,x,y);ctx.fillStyle=col.ink;ctx.globalAlpha=.8;ctx.fillText(L.f.cc.n,x,y);ctx.globalAlpha=1}}
+smalls.forEach(f=>{const [x,y]=S2(f.bp);if(x<-10||x>W+10||y<-10||y>H+10)return;const on=f===mRight?'#18c48f':f===mWrong?'#ff5468':f===hov?col.hov:null;ctx.beginPath();ctx.arc(x,y,on?6:3.4,0,7);ctx.fillStyle=on||col.land;ctx.fill();ctx.strokeStyle=on?'#fff':col.bord;ctx.lineWidth=1.2;ctx.stroke()});
+if(mRight){const [x,y]=S2(mRight.bp);for(const o of [0,.5]){const q=(pulse+o)%1;ctx.beginPath();ctx.arc(x,y,6+q*38,0,7);ctx.strokeStyle='rgba(24,196,143,'+(1-q)*.9+')';ctx.lineWidth=2.5;ctx.stroke()}}
+if(mLock||sel){tag(mWrong,f=>S2(f.bp),'#ff5468');tag(mRight,f=>S2(f.bp),'#11a97b')}}
+function tag(f,pos,bg){if(!f||!f.cc)return;const p=pos(f);if(!p)return;const t=f.cc.n,x=p[0],y=p[1]-26;ctx.font='600 13px "Readex Pro",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+22;ctx.fillStyle=bg;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-13,w,26,13);else ctx.rect(x-w/2,y-13,w,26);ctx.fill();ctx.beginPath();ctx.moveTo(x-6,y+11);ctx.lineTo(x+6,y+11);ctx.lineTo(x,y+18);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,x,y+1)}
+function frame(moving){if(flat){drawFlat();return}if(moving&&flat&&baseValid){let q=fk/bk;if(q>3.2||q<.35){backdrop(base.getContext('2d'),true);bk=fk;bpx=fpx;bpy=fpy;q=1}
+const ox=cX+fpx-(cX+bpx)*q,oy=cY+fpy-(cY+bpy)*q;if(ox>.5||oy>.5||ox+W*q<W-.5||oy+H*q<H-.5)backdrop(ctx,false);else{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)}
+ctx.setTransform(q,0,0,q,ox*dpr,oy*dpr);ctx.imageSmoothingQuality='high';ctx.drawImage(base,0,0);overlay();return}
+if(moving){backdrop(ctx,false)}else{const gk=rot.map(v=>v.toFixed(3))+'|'+zoom.toFixed(4)+'|'+cyF.toFixed(4)+'|'+W+'x'+H+'|'+S.learn;if(!baseOk||gk!==baseKey){backdrop(base.getContext('2d'),true);baseOk=true;baseKey=gk;if(flat){bk=fk;bpx=fpx;bpy=fpy;baseValid=true}}ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0)}overlay()}
+function loop(t){requestAnimationFrame(loop);if(S.tab!=='map'||!W||!hi)return;let moving=false;
+if(anim){const k=Math.min(1,(t-anim.t0)/anim.d),e=d3.easeCubicInOut(k);if(anim.fi){[fk,fpx,fpy]=anim.fi(e);applyF()}else{rot=anim.ri(e);zoom=anim.zi(e);if(anim.ci)cyF=anim.ci(e)}moving=true;if(k>=1)anim=null}
+else if(!flat&&Math.abs(vel[0])+Math.abs(vel[1])>.03){rot[0]+=vel[0];rot[1]=Math.max(-85,Math.min(85,rot[1]+vel[1]));vel=vel.map(v=>v*.92);moving=true}
+else if(!flat&&auto&&!mLock&&!sel){rot[0]+=.08;moving=true}
+if(down&&down.moved)moving=true;
+if(moving){lastMove=t;baseOk=false;dirty=true}else if(!flat)proj.scale(R()).translate([W/2,H*cyF]).rotate(rot);else applyF();
+if(mouse&&!moving){const f=pick(mouse[0],mouse[1]),n=f&&f.cc?f:null;tip(n,mouse);mouse=null;if(n!==hov){hov=n;dirty=true}}
+if(mRight){pulse=(pulse+.012)%1;dirty=true}
+const still=t-lastMove>160;if(still&&!baseOk)dirty=true;
+if(dirty){frame(!still);dirty=false}}
+function tip(f,m){const el=$('tip');if(!S.learn||!f){el.classList.remove('on');return}el.textContent=f.cc.n;el.style.left=m[0]+'px';el.style.top=m[1]+'px';el.classList.add('on')}
+const focusY=()=>Math.max(H*.24,(70+H-390)/2);
+function fly(f,z){document.querySelector('.mq').classList.add('hide');if(flat){const b=d3.geoPath(fbase).bounds(f),bw=Math.max(8,b[1][0]-b[0][0]),bh=Math.max(8,b[1][1]-b[0][1]);let k=Math.max(1,Math.min(7,W*.4/bw,H*.32/bh));if(z)k=z;const p=fbase(f.ce);
+const o=[fk,fpx,fpy];fk=k;fpx=W/2-cX-(p[0]-cX)*k;fpy=focusY()-cY-(p[1]-cY)*k;clampF(150);const tgt=[fk,fpx,fpy];[fk,fpx,fpy]=o;anim={t0:performance.now(),d:1100,fi:d3.interpolate(o,tgt)};return}
+const c=f.ce,tr=[-c[0],-c[1],0];if(tr[0]-rot[0]>180)tr[0]-=360;if(rot[0]-tr[0]>180)tr[0]+=360;anim={t0:performance.now(),d:1400,ri:d3.interpolate([...rot],tr),zi:d3.interpolate(zoom,z??Math.max(1.1,Math.min(7,.32/Math.sqrt(f.area)))),ci:d3.interpolate(cyF,Math.min(W,H)<700?.3:.4)};vel=[0,0]}
+const BOX={eu:[-25,34,45,71],as:[25,-11,150,56],af:[-20,-36,55,38],am:[-170,-56,-30,72],oc:[110,-48,180,2]},GZ={eu:2.3,as:1.35,af:1.6,am:1.15,oc:2};let needHome=false;
+function frameTo(key,instant){if(!W){needHome=true;return}const b=BOX[key];
+if(flat){let t=[1,0,0];if(b){const xs=[],ys=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const p=fbase([b[0]+(b[2]-b[0])*i/6,b[1]+(b[3]-b[1])*j/6]);if(p){xs.push(p[0]);ys.push(p[1])}}
+const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),top=Math.min(H*.35,(document.querySelector(S.learn?'.lm':'.mq').offsetHeight||64)+22),ah=Math.max(120,H-top-110),o=[fk,fpx,fpy];fk=Math.max(1,Math.min(6,(W-40)/(x1-x0),ah/(y1-y0)));fpx=W/2-cX-((x0+x1)/2-cX)*fk;fpy=top+ah/2-cY-((y0+y1)/2-cY)*fk;clampF(150);t=[fk,fpx,fpy];[fk,fpx,fpy]=o}
+if(instant){[fk,fpx,fpy]=t;applyF();dirty=true}else anim={t0:performance.now(),d:900,fi:d3.interpolate([fk,fpx,fpy],t)};return}
+const tr=b?[-(b[0]+b[2])/2,-(b[1]+b[3])/2,0]:[rot[0],-20,0];if(tr[0]-rot[0]>180)tr[0]-=360;if(rot[0]-tr[0]>180)tr[0]+=360;const z=b?GZ[key]:1.1;if(b)auto=false;
+if(instant){rot=tr;zoom=z;cyF=.57;dirty=true}else anim={t0:performance.now(),d:1000,ri:d3.interpolate([...rot],tr),zi:d3.interpolate(zoom,z),ci:d3.interpolate(cyF,.57)}}
+function home(){frameTo(S.region)}
+function pick(x,y){const pp=P(),ll=pp.invert([x,y]);if(!ll||!isFinite(ll[0]))return null;const vis=visFn();
+if(flat){const q=fproj(ll);if(!q||Math.hypot(q[0]-x,q[1]-y)>1)return null}else{const ctr=proj.invert(proj.translate());if(d3.geoDistance(ll,ctr)>1.57)return null}
+let best=null,bd=14;smalls.forEach(f=>{if(!vis(f))return;const p=pp(f.ce),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=f}});if(best)return best;
+for(const f of feats){const b=f.b;if(b[0][0]<=b[1][0]?(ll[0]<b[0][0]||ll[0]>b[1][0]):(ll[0]<b[0][0]&&ll[0]>b[1][0]))continue;if(ll[1]<b[0][1]||ll[1]>b[1][1])continue;if(d3.geoContains(f,ll))return f}return null}
+let hinted=false;
+function nextMap(){if(!feats.length||S.learn)return;const city=S.mapq==='k';mq=draw1('m'+S.mapq,x=>x.f&&(!city||x.k));mRight=mWrong=null;mLock=false;hinted=false;$('mHint').disabled=false;$('mHintBox').classList.remove('on');dots('m');
+$('mLab').textContent=city?'أين تقع مدينة':'أين تقع';$('mText').textContent=(city?mq.k:mq.n)+'؟';$('toast').classList.remove('on');
+home();document.querySelector('.mq').classList.remove('hide');dirty=true}
+$('mHint').onclick=()=>{if(!mq||mLock||hinted)return;hinted=true;$('mHint').disabled=true;$('mHintBox').innerHTML='<img alt="" src="'+flag(mq.c)+'">تقع في '+(RN[mq.r]||'');$('mHintBox').classList.add('on');frameTo(mq.r)};
+const DIRS=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'];
+function dirTo(a,b){const k=Math.PI/180,l1=a[1]*k,p1=a[0]*k,l2=b[1]*k,p2=b[0]*k,y=Math.sin(l2-l1)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(l2-l1);return DIRS[Math.round(((Math.atan2(y,x)/k+360)%360)/45)%8]}
+const nxt=()=>'<button class="next on">'+(rDone('m')?'عرض النتيجة':'التالي')+'</button>';
+function toast(html){$('toast').innerHTML=html;$('toast').classList.add('on');const n=$('toast').querySelector('.next');if(n)n.onclick=()=>{clearTimeout(timer);adv('m',nextMap)};const x=$('toast').querySelector('.x');if(x)x.onclick=()=>{sel=null;mRight=null;$('toast').classList.remove('on');dirty=true}}
+let sel=null;const RN=Object.fromEntries([['as','آسيا'],['af','أفريقيا'],['eu','أوروبا'],['am','الأمريكتان'],['oc','أوقيانوسيا']]);
+function learnPick(c,move){sel=c;mWrong=null;mRight=c.f||null;pulse=0;auto=false;$('toast').classList.add('bot');
+toast(`<div class="row"><img alt="" src="${flag(c.c)}" style="width:86px"><div style="flex:1"><b style="font-size:20px">${esc(c.n)}</b><span>العاصمة: <b style="display:inline;font-size:15px;color:var(--ink)">${esc(c.k||'—')}</b> · ${RN[c.r]||''}</span><span>العملة: <b style="display:inline;font-size:15px;color:var(--ink)">${esc(c.m)}</b></span><span>اللغة: <b style="display:inline;font-size:15px;color:var(--ink)">${esc(c.lg)}</b></span></div><button class="x" aria-label="إغلاق">×</button></div>`);
+if(move&&c.f)fly(c.f);dirty=true}
+function mapClick(x,y){const f=pick(x,y);if(S.learn){if(f&&f.cc)learnPick(f.cc,false);return}if(mLock||!mq)return;if(!f||!f.cc)return;
+auto=false;mLock=true;const ok=f.cc===mq;$('toast').classList.toggle('bot',flat);score(ok);tally('m',ok,mq);mRight=mq.f;pulse=0;const city=S.mapq==='k';
+if(ok){mWrong=null;fly(mq.f);toast(`<div class="row"><img alt="" src="${flag(mq.c)}"><div><span class="tag" style="background:var(--ok)">صحيح</span><b>${esc(city?mq.k+' في '+mq.n:mq.n)}</b><span>${hinted?'أحسنت! (بمساعدة التلميح)':'أحسنت! انتبه للموقع جيدًا.'}</span><span>اللغة: ${esc(mq.lg)}</span></div></div>${nxt()}`);timer=setTimeout(()=>{if(mq&&mLock)adv('m',nextMap)},2600)}
+else{mWrong=f;fly(mq.f);toast(`<div class="row"><img alt="" src="${flag(f.cc.c)}"><div><span class="tag" style="background:var(--bad)">خطأ</span><b>هذه ${esc(f.cc.n)}</b><span>ضغطت على ${esc(f.cc.n)}${city&&f.cc.k?' (عاصمتها '+esc(f.cc.k)+')':''} · لغتها: ${esc(f.cc.lg)}</span></div></div>
+<div class="row" style="margin-top:10px"><img alt="" src="${flag(mq.c)}"><div><b style="color:var(--ok)">${esc(city?mq.k+' تقع في '+mq.n:mq.n+' هنا')}</b><span>المكان الصحيح ظاهر باللون الأخضر</span></div></div>${(()=>{const km=Math.round(d3.geoDistance([f.cc.ll[1],f.cc.ll[0]],[mq.ll[1],mq.ll[0]])*6371/10)*10;return `<div class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>${km<400?'كنت قريبًا جدًا! ':''}${esc(mq.n)} تقع ${dirTo(f.cc.ll,mq.ll)} ${esc(f.cc.n)} بحوالي ${km.toLocaleString('en')} كم</div>`})()}${nxt()}`)}dirty=true}
+// pointer: drag, pinch, click
+const pts=new Map();let pinch0=null;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);if(pts.size===1)down={x:e.offsetX,y:e.offsetY,moved:false};else{const [a,b]=[...pts.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:zoom,k:fk,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}}anim=null;vel=[0,0];auto=false};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId)){if(e.pointerType==='mouse')mouse=[e.offsetX,e.offsetY];return}
+const p=pts.get(e.pointerId),dx=e.offsetX-p[0],dy=e.offsetY-p[1];pts.set(e.pointerId,[e.offsetX,e.offsetY]);
+if(down&&Math.hypot(e.offsetX-down.x,e.offsetY-down.y)>6)down.moved=true;
+if(pts.size===2&&pinch0){const [a,b]=[...pts.values()],r=Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0.d;if(flat){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];fpx+=m[0]-pinch0.m[0];fpy+=m[1]-pinch0.m[1];pinch0.m=m;zoomAt(m[0],m[1],pinch0.k*r)}else{zoom=Math.max(.8,Math.min(12,pinch0.z*r));lastMove=performance.now();baseOk=false}dirty=true;return}
+if(!(down&&down.moved))return;cv.classList.add('drag');dirty=true;
+if(flat){fpx+=dx;fpy+=dy;clampF(SL());applyF();lastMove=performance.now();baseOk=false;return}
+const k=70/(R()/2)/1.4;rot[0]+=dx*k;rot[1]=Math.max(-85,Math.min(85,rot[1]-dy*k));vel=[dx*k*.6,-dy*k*.6]};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);cv.classList.remove('drag');if(pts.size<2)pinch0=null;if(!pts.size&&down){if(!down.moved&&e.type==='pointerup')mapClick(e.offsetX,e.offsetY);down=null}};
+cv.onpointerleave=()=>{mouse=null;tip(null);if(hov){hov=null;dirty=true}};
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;auto=false;const dy=Math.max(-240,Math.min(240,e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?H:1))),f=Math.exp(-dy*.0022);if(flat)zoomAt(e.offsetX,e.offsetY,fk*f);else{zoom=Math.max(.8,Math.min(12,zoom*f));lastMove=performance.now();baseOk=false}dirty=true},{passive:false});
+const zTo=m=>{if(flat){const o=[fk,fpx,fpy];zoomAt(W/2,H/2,fk*m);const t=[fk,fpx,fpy];[fk,fpx,fpy]=o;anim={t0:performance.now(),d:450,fi:d3.interpolate(o,t)};return}anim={t0:performance.now(),d:500,ri:d3.interpolate([...rot],rot),zi:d3.interpolate(zoom,Math.max(.8,Math.min(12,zoom*m)))}};
+$('zIn').onclick=()=>zTo(1.7);$('zOut').onclick=()=>zTo(1/1.7);$('zHome').onclick=home;
+function setFlat(f){flat=f;baseValid=false;store.set('flat',f);$('v-map').classList.toggle('flat',f);[...$('vSeg').children].forEach(x=>x.setAttribute('aria-pressed',(x.dataset.v==='flat')===f));hov=null;anim=null;baseOk=false;dirty=true;if(mRight)fly(mRight);else home()}
+$('vSeg').onclick=e=>{const b=e.target.closest('button');if(b)setFlat(b.dataset.v==='flat')};
+$('mSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mapq=b.dataset.d;[...$('mSeg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));clearTimeout(timer);nextMap()};
+setFlat(flat);
+// learn mode
+const norm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+C.forEach(c=>c.q=norm(c.n+' '+c.k+' '+c.m+' '+c.lg));
+const inReg=c=>S.region==='all'||c.r===S.region;
+const sorted=()=>C.filter(inReg).sort((a,b)=>a.n.localeCompare(b.n,'ar'));
+function renderLearn(){if(!S.ready)return;const q1=norm($('fSearch').value.trim()),l1=sorted().filter(c=>!q1||c.q.includes(q1));
+$('fCount').textContent=l1.length+' دولة';$('fGrid').innerHTML=l1.length?l1.map(c=>`<button class="fc" data-i="${C.indexOf(c)}"><img alt="" src="${flag(c.c)}"><b>${esc(c.n)}</b><span>${esc(c.k||'—')}</span><i>${esc(c.m)}</i><em>${esc(c.lg)}</em></button>`).join(''):'<p class="empty">لا توجد نتائج</p>';
+const q2=norm($('cSearch').value.trim()),l2=sorted().filter(c=>c.k&&(!q2||c.q.includes(q2))).sort((a,b)=>a.k.localeCompare(b.k,'ar'));
+$('cCount').textContent=l2.length+' عاصمة';$('cList').innerHTML=l2.length?l2.map(c=>`<button class="cr" data-i="${C.indexOf(c)}"><img alt="" src="${flag(c.c)}"><b>${esc(c.k)}</b><span>${esc(c.n)} · ${esc(c.m)}</span><em>${esc(c.lg)}</em></button>`).join(''):'<p class="empty">لا توجد نتائج</p>'}
+$('fSearch').oninput=$('cSearch').oninput=renderLearn;
+function sheet(c){onClose=null;$('sBox').innerHTML=`<img alt="علم ${esc(c.n)}" src="${flag(c.c)}"><h2>${esc(c.n)}</h2><dl><div><dt>العاصمة</dt><dd>${esc(c.k||'—')}</dd></div><div><dt>القارة</dt><dd>${RN[c.r]||'—'}</dd></div><div class="wide"><dt>العملة</dt><dd>${esc(c.m)} <small>${esc(c.mc)}</small></dd></div><div class="wide"><dt>${c.lg.includes('،')?'اللغات الرسمية':'اللغة الرسمية'}</dt><dd>${esc(c.lg)}</dd></div></dl>${c.f?'<button class="next on" id="sMap">اعرضها على الخريطة</button>':''}<button class="sclose" id="sClose">إغلاق</button>`;
+$('sheet').classList.add('on');$('sClose').onclick=closeSheet;$('sClose').focus();if(c.f)$('sMap').onclick=()=>{closeSheet();location.hash='map';setTimeout(()=>learnPick(c,true),60)}}
+function closeSheet(){if(!$('sheet').classList.contains('on'))return;$('sheet').classList.remove('on');const f=onClose;onClose=null;if(f)f()}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('fGrid').onclick=$('cList').onclick=e=>{const b=e.target.closest('[data-i]');if(b)sheet(C[b.dataset.i])};
+$('mSearch').oninput=()=>{const q=norm($('mSearch').value.trim());const l=q?C.filter(c=>c.q.includes(q)).slice(0,6):[];$('mRes').innerHTML=l.map(c=>`<button data-i="${C.indexOf(c)}"><img alt="" src="${flag(c.c)}">${esc(c.n)}<span>${esc(c.k)}</span></button>`).join('')};
+$('mRes').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;$('mSearch').value='';$('mRes').innerHTML='';learnPick(C[b.dataset.i],true)};
+$('mSearch').onkeydown=e=>{if(e.key==='Enter'){const b=$('mRes').querySelector('button');if(b)b.click()}};
+function setLearn(v){S.learn=v;baseValid=false;store.set('learn',v);document.body.classList.toggle('learn',v);[...$('lSeg').children].forEach(x=>x.setAttribute('aria-pressed',(x.dataset.l==='1')===v));clearTimeout(timer);
+sel=null;mRight=mWrong=null;mLock=false;$('toast').classList.remove('on');tip(null);dirty=true;baseOk=false;if(v)renderLearn();else nextMap()}
+$('lSeg').onclick=e=>{const b=e.target.closest('button');if(b)setLearn(b.dataset.l==='1')};
+setLearn(store.get('learn',false));
+
+// planets
+const D2R=Math.PI/180,TAU=Math.PI*2;
+const PL=[
+{n:'عطارد',t:'كوكب صخري',dist:'57.9 مليون كم',au:.39,dia:4879,rot:'58.6 يومًا أرضيًا',year:'88 يومًا',yd:87.97,moons:'0',temp:'167',g:.38,light:'3 دقائق و13 ثانية',s:.36,c:['#dcd6ce','#4f4a44'],tilt:.03,spin:.02,L0:252.25,
+d:'أصغر الكواكب وأقربها إلى الشمس. سطحه مليء بالفوّهات مثل القمر، ولا يكاد يملك غلافًا جويًا يحفظ الحرارة، فيتقلّب بين حرّ لاهب نهارًا وبرد قارس ليلًا.',
+f:'اليوم الشمسي على عطارد (من شروق إلى شروق) يدوم 176 يومًا أرضيًا، أي ضعف سنته!'},
+{n:'الزهرة',fem:1,t:'كوكب صخري',dist:'108.2 مليون كم',au:.72,dia:12104,rot:'243 يومًا (بعكس الاتجاه)',year:'225 يومًا',yd:224.7,moons:'0',temp:'464',g:.9,light:'6 دقائق',s:.58,c:['#f8e4b2','#a46f36'],tilt:.05,spin:-.012,L0:181.98,atm:'255,226,170',
+d:'توأم الأرض في الحجم، لكن تغلّفها سحب كثيفة من ثاني أكسيد الكربون وحمض الكبريتيك تحبس الحرارة، فصارت أشد الكواكب حرارة رغم أن عطارد أقرب منها إلى الشمس، وهي ألمع كوكب في سماء الليل.',
+f:'تشرق الشمس على الزهرة من الغرب وتغرب في الشرق، لأنها تدور حول نفسها بعكس معظم الكواكب، ودورتها حول نفسها أطول من سنتها!'},
+{n:'الأرض',fem:1,t:'كوكب صخري',dist:'149.6 مليون كم',au:1,dia:12742,rot:'23 ساعة و56 دقيقة',year:'365 يومًا',yd:365.25,moons:'1',temp:'15',g:1,light:'8 دقائق و20 ثانية',s:.6,c:['#5d9fff','#0a2a6a'],tilt:-.41,spin:.07,L0:100.46,atm:'110,175,255',
+d:'بيتنا الأزرق، والكوكب الوحيد المعروف بوجود حياة عليه. يغطي الماء نحو 71% من سطحها، ويحميها غلاف جوي ومجال مغناطيسي من إشعاع الشمس.',
+f:'تسير الأرض حول الشمس بسرعة تقارب 107 آلاف كم في الساعة، ومع ذلك لا نشعر بشيء!'},
+{n:'المريخ',t:'كوكب صخري',dist:'227.9 مليون كم',au:1.52,dia:6779,rot:'24 ساعة و37 دقيقة',year:'687 يومًا',yd:686.98,moons:'2',temp:'−65',g:.38,light:'12 دقيقة و40 ثانية',s:.45,c:['#f2925c','#74260f'],tilt:-.44,spin:.068,L0:355.45,
+d:'الكوكب الأحمر؛ يكتسب لونه من أكسيد الحديد (الصدأ) في تربته. فيه أودية سحيقة وبراكين عملاقة وقمم جليدية عند قطبيه، وتجوب سطحه مركبات جوّالة تبحث عن آثار ماء قديم.',
+f:'على المريخ أعلى بركان معروف في المجموعة الشمسية: أوليمبوس مونس، بارتفاع نحو 22 كم، أي أكثر من ضعفي ارتفاع إيفرست ونصف.'},
+{n:'المشتري',t:'عملاق غازي',dist:'778.5 مليون كم',au:5.2,dia:139820,rot:'9 ساعات و56 دقيقة',year:'11.9 سنة أرضية',yd:4332.6,moons:'95+',temp:'−110',g:2.53,light:'43 دقيقة',s:1.35,c:['#f3ddb9','#8f5d38'],tilt:-.05,spin:.16,L0:34.40,
+d:'عملاق المجموعة الشمسية؛ أضخم من كل الكواكب الأخرى مجتمعة. معظمه هيدروجين وهيليوم، وتلفّه أحزمة من السحب وعواصف هائلة أشهرها البقعة الحمراء العظيمة.',
+f:'يتسع المشتري لأكثر من 1,300 كرة بحجم الأرض، وبقعته الحمراء العظيمة عاصفة أكبر من الأرض نفسها تُرصد منذ أكثر من 150 عامًا.'},
+{n:'زحل',t:'عملاق غازي',dist:'1.43 مليار كم',au:9.5,dia:116460,rot:'10 ساعات و33 دقيقة',year:'29.4 سنة أرضية',yd:10759,moons:'274',temp:'−140',g:1.07,light:'ساعة و20 دقيقة',s:1.12,c:['#f6e7c2','#a2834f'],tilt:-.42,spin:.15,L0:49.94,
+ring:{rot:-.42,f:.36,i:1.22,o:2.15,g:[[0,'rgba(190,170,130,.12)'],[.12,'rgba(205,185,140,.6)'],[.45,'rgba(240,224,182,.92)'],[.57,'rgba(232,214,170,.86)'],[.6,'rgba(40,32,24,.08)'],[.645,'rgba(40,32,24,.08)'],[.68,'rgba(214,196,152,.78)'],[.92,'rgba(196,176,136,.48)'],[1,'rgba(190,170,130,0)']]},
+d:'سيّد الحلقات؛ تحيط به حلقات لامعة من الجليد والصخور يمتد عرضها مئات آلاف الكيلومترات، وهو الكوكب صاحب أكبر عدد من الأقمار المعروفة حتى الآن.',
+f:'كثافة زحل أقل من كثافة الماء، فلو وُجد حوض ماء عملاق يتسع له لطفا فوقه!'},
+{n:'أورانوس',t:'عملاق جليدي',dist:'2.87 مليار كم',au:19.2,dia:50724,rot:'17 ساعة و14 دقيقة (بعكس الاتجاه)',year:'84 سنة أرضية',yd:30687,moons:'29',temp:'−195',g:.89,light:'ساعتان و39 دقيقة',s:.85,c:['#c9f6f7','#3a8ea3'],tilt:1.45,spin:-.1,L0:313.23,atm:'170,240,245',
+ring:{rot:1.45,f:.2,i:1.5,o:1.75,g:[[0,'rgba(180,230,240,0)'],[.5,'rgba(195,238,246,.38)'],[1,'rgba(180,230,240,0)']]},
+d:'عملاق جليدي يدور مائلًا على جانبه بزاوية تقارب 98°، كأنه كرة تتدحرج في مدارها. يمنحه غاز الميثان لونه الأزرق المخضر، وغلافه الجوي هو الأبرد بين الكواكب.',
+f:'بسبب ميلانه الشديد، يعيش كل قطب من قطبيه نحو 42 سنة من النهار المتواصل، ثم 42 سنة من الليل!'},
+{n:'نبتون',t:'عملاق جليدي',dist:'4.5 مليار كم',au:30.1,dia:49244,rot:'16 ساعة و6 دقائق',year:'165 سنة أرضية',yd:60190,moons:'16',temp:'−200',g:1.14,light:'4 ساعات و10 دقائق',s:.82,c:['#7ca6ff','#182c8a'],tilt:-.49,spin:.11,L0:304.88,atm:'120,160,255',
+d:'أبعد الكواكب عن الشمس؛ عالم أزرق عميق وعاصف، رياحه هي الأسرع في المجموعة الشمسية إذ تتجاوز 2,000 كم في الساعة.',
+f:'اكتُشف نبتون عام 1846 بالحسابات الرياضية قبل أن يراه أحد بالتلسكوب، ولم يُكمل أول دورة حول الشمس منذ اكتشافه إلا عام 2011.'}];
+const SUN={n:'الشمس',fem:1,t:'نجم (قزم أصفر)',dia:1392700,g:28,yd:0,c:['#ffe27c','#ff7e14'],spin:.03,
+d:'نجم متوسط الحجم من نوع القزم الأصفر، وقلب مجموعتنا الشمسية. كرة هائلة من الغاز المتوهّج تولّد طاقتها في قلبها بالاندماج النووي، ومنها يأتي الضوء والدفء لكل الكواكب.',
+f:'يتسع حجم الشمس لنحو 1.3 مليون كرة أرضية، وتحوي وحدها 99.8% من كتلة المجموعة الشمسية كلها.'};
+const PLUTO={n:'بلوتو',t:'كوكب قزم',dist:'5.9 مليار كم',au:39.5,dia:2377,rot:'6.4 أيام أرضية (بعكس الاتجاه)',year:'248 سنة أرضية',yd:90560,moons:'5',temp:'−225',g:.06,light:'5 ساعات ونصف تقريبًا',s:.3,c:['#eddcc8','#6f5640'],tilt:.9,spin:.03,L0:238.93,
+d:'كان يُعدّ الكوكب التاسع حتى عام 2006، حين صُنّف كوكبًا قزمًا. عالم جليدي صغير في حزام كايبر خلف نبتون، وهو أصغر من قمرنا.',
+f:'على سطح بلوتو سهل جليدي واسع على شكل قلب، صوّرته مركبة «نيو هورايزنز» عام 2015.'};
+const PORD=[8,0,1,2,3,4,5,6,7,9],ORDm=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+const pobj=i=>i===8?SUN:i===9?PLUTO:PL[i];
+const ORB=[2.7,3.7,4.7,5.75,7.65,9.35,10.7,11.9],PLUTO_R=13.05,PROT=.13;
+
+// procedural textures: features rotate with the planet's spin
+function pfeat(x,r,sp,lon,lat,w,h,col,a){const L=lon*D2R+sp,cl=Math.cos(L);if(cl<-.12)return;x.globalAlpha=(a??1)*Math.min(1,(cl+.12)*3);x.fillStyle=col;x.beginPath();x.ellipse(Math.sin(L)*Math.cos(lat*D2R)*r,-Math.sin(lat*D2R)*r,Math.max(.3,w*r*Math.max(.1,cl)),h*r,0,0,TAU);x.fill()}
+function pbands(x,r,B,a){x.globalAlpha=a;for(const [y0,y1,col] of B){x.fillStyle=col;x.fillRect(-r,y0*r,2*r,(y1-y0)*r)}x.globalAlpha=1}
+const pcaps=(x,r,a,b)=>{x.globalAlpha=.92;x.fillStyle='#f6faff';x.beginPath();x.ellipse(0,-r*.98,r*a,r*.14,0,0,TAU);x.fill();x.beginPath();x.ellipse(0,r*.99,r*b,r*.13,0,0,TAU);x.fill();x.globalAlpha=1};
+const TEX={
+0:(x,r,sp)=>{for(const f of [[0,20,.12,.12,'#3f3a35',.5],[60,-30,.16,.16,'#5a554f',.45],[-70,10,.1,.1,'#3a3530',.55],[120,40,.14,.14,'#48433d',.45],[-140,-20,.18,.18,'#57524b',.4],[170,-50,.1,.1,'#3a3530',.5],[-30,-55,.12,.12,'#48433d',.45],[30,-5,.07,.07,'#f0ebe3',.55],[-100,45,.08,.08,'#f0ebe3',.45]])pfeat(x,r,sp,...f)},
+1:(x,r,sp)=>{for(const f of [[0,22,.65,.12,'#fff4d4',.4],[90,-12,.7,.14,'#c4955a',.3],[180,5,.6,.11,'#fff1c9',.4],[-90,-35,.6,.1,'#d6a866',.32],[45,45,.5,.08,'#fff',.25],[-40,-5,.5,.08,'#e9c88a',.3]])pfeat(x,r,sp,...f)},
+2:(x,r,sp)=>{for(const f of [[20,8,.3,.42,'#4f9a4a'],[22,24,.26,.16,'#d4b06a'],[28,-18,.2,.26,'#5a9a45'],[15,50,.2,.1,'#5d9c50'],[90,48,.55,.22,'#6a9a4c'],[100,28,.28,.16,'#7aa152'],[78,18,.1,.13,'#6f9e45'],[-100,47,.38,.22,'#4f8f45'],[-95,28,.16,.13,'#8f9a4a'],[-42,72,.14,.09,'#eef4fa'],[-60,-14,.2,.32,'#3f8d3c'],[134,-25,.19,.13,'#c9a35e']])pfeat(x,r,sp,...f);
+for(const f of [[-30,10,.35,.05],[60,-35,.4,.06],[150,30,.3,.05],[-150,-10,.3,.06],[0,55,.45,.05],[110,-5,.25,.04],[-80,-40,.35,.05]])pfeat(x,r,sp*1.25,f[0],f[1],f[2],f[3],'#fff',.55);pcaps(x,r,.55,.62)},
+3:(x,r,sp)=>{for(const f of [[0,10,.3,.16,'#7d2f14',.55],[70,-20,.25,.2,'#8a3a1a',.5],[-80,5,.35,.12,'#9a4420',.45],[160,20,.2,.2,'#6f2a12',.5],[-150,-30,.3,.15,'#7d3016',.45],[30,-8,.5,.03,'#5a1e0c',.45]])pfeat(x,r,sp,...f);pcaps(x,r,.38,.3)},
+4:(x,r,sp)=>{pbands(x,r,[[-1,-.78,'#c9a27a'],[-.62,-.42,'#b98a5e'],[-.3,-.12,'#f2e2c6'],[-.12,.05,'#c79466'],[.18,.34,'#a8714a'],[.5,.62,'#d2ad84'],[.78,1,'#b9926c']],.72);pfeat(x,r,sp,0,-22,.27,.13,'#c4553a',.95);pfeat(x,r,sp,0,-22,.15,.07,'#e58a63',.8);pfeat(x,r,sp,120,15,.12,.04,'#fff4e0',.6)},
+5:(x,r)=>pbands(x,r,[[-1,-.62,'#d4b981'],[-.38,-.18,'#eedaa8'],[.08,.28,'#c9ab72'],[.5,1,'#bfa06a']],.55),
+6:(x,r)=>{pbands(x,r,[[-.25,.25,'#a6e6ee']],.3);x.globalAlpha=.25;x.fillStyle='#fff';x.beginPath();x.arc(0,-r,r*.6,0,TAU);x.fill();x.globalAlpha=1},
+7:(x,r,sp)=>{pbands(x,r,[[-.55,-.38,'#5a80ea'],[.2,.32,'#2a45b5'],[.6,.75,'#3550c4']],.5);pfeat(x,r,sp,0,-20,.2,.1,'#121c70',.85);pfeat(x,r,sp,25,-30,.12,.03,'#fff',.75);pfeat(x,r,sp,-120,25,.18,.025,'#e8efff',.6)},
+9:(x,r,sp)=>{pfeat(x,r,sp,0,8,.22,.26,'#f8eedf',.9);pfeat(x,r,sp,26,14,.2,.22,'#f8eedf',.9);pfeat(x,r,sp,-90,-5,.5,.25,'#5a3f2c',.55);pfeat(x,r,sp,150,20,.3,.2,'#a88a6a',.4)}};
+function pring(x,o,px,py,r,front){const R=o.ring;x.save();x.translate(px,py);x.rotate(R.rot);x.scale(1,R.f);const ri=r*R.i,ro=r*R.o;x.beginPath();if(front){x.arc(0,0,ro,0,Math.PI);x.arc(0,0,ri,Math.PI,0,true)}else{x.arc(0,0,ro,Math.PI,TAU);x.arc(0,0,ri,TAU,Math.PI,true)}x.closePath();
+const g=x.createRadialGradient(0,0,ri,0,0,ro);for(const [s,c] of R.g)g.addColorStop(s,c);x.fillStyle=g;x.fill();x.restore()}
+function pnight(x,r,lz,a){x.beginPath();x.arc(0,0,r+1,Math.PI/2,Math.PI*1.5);if(lz>=0)x.ellipse(0,0,Math.max(.001,(r+1)*lz),r+1,0,Math.PI*1.5,Math.PI/2,true);else x.ellipse(0,0,Math.max(.001,-(r+1)*lz),r+1,0,-Math.PI/2,Math.PI/2,false);x.closePath();x.fillStyle=`rgba(2,4,14,${a})`;x.fill()}
+// L = unit vector toward the Sun (canvas x, canvas y, toward viewer)
+function drawPlanet(x,i,px,py,r,L,sp,icon){const o=pobj(i),rg=o.ring&&!(icon&&i===6)&&r>=3;
+if(rg)pring(x,o,px,py,r,0);
+x.save();x.translate(px,py);x.beginPath();x.arc(0,0,r,0,TAU);x.clip();
+const g=x.createRadialGradient(L[0]*r*.4,L[1]*r*.4,r*.05,0,0,r*1.05);g.addColorStop(0,o.c[0]);g.addColorStop(1,o.c[1]);x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);
+if(r>=3&&TEX[i]){x.save();x.rotate(o.tilt||0);TEX[i](x,r,sp);x.restore();x.globalAlpha=1}
+const lg=x.createRadialGradient(0,0,r*.55,0,0,r);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(0,0,0,.3)');x.fillStyle=lg;x.fillRect(-r,-r,2*r,2*r);
+const hx=L[0]*r*.5,hy=L[1]*r*.5,hg=x.createRadialGradient(hx,hy,0,hx,hy,r*.9);hg.addColorStop(0,'rgba(255,255,255,.2)');hg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=hg;x.fillRect(-r,-r,2*r,2*r);
+x.rotate(Math.atan2(L[1],L[0]));pnight(x,r,L[2]-.16,.16);pnight(x,r,L[2]-.07,.28);pnight(x,r,L[2],.76);
+x.restore();
+if(o.atm&&r>=3){const a=x.createRadialGradient(px,py,r*.88,px,py,r*1.24);a.addColorStop(0,`rgba(${o.atm},0)`);a.addColorStop(.38,`rgba(${o.atm},.34)`);a.addColorStop(1,`rgba(${o.atm},0)`);x.fillStyle=a;x.beginPath();x.arc(px,py,r*1.24,0,TAU);x.fill()}
+if(rg)pring(x,o,px,py,r,1)}
+const SPOTS=[[0,12,.07,.05],[50,-15,.05,.04],[-80,20,.06,.04],[140,-8,.08,.05],[-150,10,.05,.035],[95,25,.04,.03]];
+function sunGlow(x,px,py,r,k){const R=r*k,g=x.createRadialGradient(px,py,r*.5,px,py,R);g.addColorStop(0,'rgba(255,196,90,.62)');g.addColorStop(.2,'rgba(255,150,50,.24)');g.addColorStop(.5,'rgba(255,110,30,.07)');g.addColorStop(1,'rgba(255,100,20,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,TAU);x.fill()}
+function sunRays(x,px,py,r,tm){x.save();x.translate(px,py);x.rotate(tm*.00004);x.fillStyle='#ffcf7a';for(let k=0;k<14;k++){x.rotate(TAU/14);x.globalAlpha=.05+.04*Math.sin(tm*.0011+k*1.7);x.beginPath();x.ellipse(r*1.3,0,r*(1.25+.35*Math.sin(tm*.0007+k)),r*.07,0,0,TAU);x.fill()}x.restore();x.globalAlpha=1}
+function sunDisc(x,px,py,r,sp){x.save();x.translate(px,py);const b=x.createRadialGradient(-r*.25,-r*.25,r*.05,0,0,r);b.addColorStop(0,'#fffbe8');b.addColorStop(.4,'#ffe27c');b.addColorStop(.82,'#ffab2e');b.addColorStop(1,'#ff7e14');x.fillStyle=b;x.beginPath();x.arc(0,0,r,0,TAU);x.fill();x.clip();
+for(const f of SPOTS)pfeat(x,r,sp,f[0],f[1],f[2],f[3],'#b4500a',.5);x.globalAlpha=1;
+const lg=x.createRadialGradient(0,0,r*.55,0,0,r);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(190,60,0,.38)');x.fillStyle=lg;x.fillRect(-r,-r,2*r,2*r);x.restore()}
+const ICL=(()=>{const v=[-.55,-.5,.67],m=Math.hypot(...v);return v.map(a=>a/m)})();
+function mkIcon(i){const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),m=N/2;
+if(i===8){sunGlow(x,m,m,N*.27,1.75);sunDisc(x,m,m,N*.27,.4)}else drawPlanet(x,i,m,m,N*(i===5?.235:.4),ICL,.5,true);ICC[i]=c;return c.toDataURL()}
+const ICC=[],ICON=[];for(let i=0;i<10;i++)ICON[i]=mkIcon(i);
+
+// scene
+const pcv=$('pcv'),pc=pcv.getContext('2d'),pv=$('v-planets');
+let PW=0,PH=0,pdpr=1,pstarC=null,pRc=null,pT=null,pt=0,pspeed=1,pspinT=0,pplay=!matchMedia('(prefers-reduced-motion:reduce)').matches,plast=0,psel=-1,phov=-1,prun=false,pneed=true,plearn=null,pElT=0,ppts=[],STW=[],pw=store.get('pw',{w:70,a:20});
+const pDay0=(Date.now()-Date.UTC(2000,0,1,12))/864e5;
+const prand=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const AST=Array.from({length:420},()=>({a:prand()*TAU,r:6.3+prand()*.75+(prand()-.5)*.2,z:.6+prand()*1.1,v:1/(1500+prand()*900)}));
+const KUI=Array.from({length:240},()=>({a:prand()*TAU,r:12.4+prand()*1.2,z:.5+prand(),v:1/(80000+prand()*30000)}));
+function pstars(){const c=document.createElement('canvas');c.width=pcv.width;c.height=pcv.height;const x=c.getContext('2d'),w=c.width,h=c.height,R=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})(),M=Math.max(w,h);
+const bg=x.createRadialGradient(w*.5,h*.55,0,w*.5,h*.55,M*.75);bg.addColorStop(0,'#0c1433');bg.addColorStop(.55,'#060a1c');bg.addColorStop(1,'#020309');x.fillStyle=bg;x.fillRect(0,0,w,h);
+for(const [px,py,col,rr] of [[.84,.16,'rgba(120,60,190,.17)',.45],[.1,.8,'rgba(40,90,200,.17)',.5],[.6,.92,'rgba(200,80,120,.08)',.35]]){const g=x.createRadialGradient(w*px,h*py,0,w*px,h*py,M*rr);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+const an=-.42,cx=w/2,cy=h/2,Ld=Math.hypot(w,h);x.fillStyle='#c8d2ff';for(let k=0;k<1500;k++){const s=(R()-.5)*Ld,o=(R()+R()+R()-1.5)*h*.12,z=(R()*1.1+.3)*pdpr;x.globalAlpha=.06+R()*.2;x.fillRect(cx+Math.cos(an)*s-Math.sin(an)*o,cy+Math.sin(an)*s+Math.cos(an)*o,z,z)}
+for(let k=0;k<260;k++){const px=R()*w,py=R()*h,z=(R()<.9?R()*1.1+.4:R()*1.6+1.2)*pdpr,t=R();x.globalAlpha=.35+R()*.6;x.fillStyle=t<.15?'#aac8ff':t<.25?'#ffd7aa':'#fff';x.beginPath();x.arc(px,py,z/2,0,TAU);x.fill()}
+x.globalAlpha=1;pstarC=c;STW=Array.from({length:55},()=>({x:R()*PW,y:R()*PH,p:R()*TAU,s:.6+R()*1.6,z:.8+R()*1.2}))}
+function playout(){if(!PW)return;const hb=Math.round(document.querySelector('header').getBoundingClientRect().bottom);pv.style.setProperty('--hh',hb+'px');
+let l=0,r=PW,t=hb,b=PH-92;
+if(S.learn){const tp=$('pTop'),st=$('pStrip');t=tp.offsetTop+tp.offsetHeight+2;b=pmode==='deep'?$('pDeep').offsetTop-4:st.offsetHeight?st.offsetTop-2:PH-92;if(psel>=0){const pi=$('pInfo');if(PW>760)r=pi.offsetLeft-4;else b=Math.min(b,pi.offsetTop-2)}}
+pT={l,r,t,b};if(!pRc)pRc={...pT}}
+function psize(){PW=innerWidth;PH=innerHeight;pdpr=Math.min(2,devicePixelRatio||1);pcv.width=Math.round(PW*pdpr);pcv.height=Math.round(PH*pdpr);pstars();pRc=null;playout();pneed=false}
+addEventListener('resize',()=>{if(S.tab==='planets')psize();else pneed=true});
+function pgeo(){const {l,r,t,b}=pRc,hw=(r-l)/2,hh=(b-t)/2,tilt=Math.min(.82,Math.max(.4,hh/hw*.8)),u=Math.max(2.2,Math.min((hw-10)/13.6,(hh-10)/(13.05*(tilt+.13)+.6)));return{cx:(l+r)/2,cy:(t+b)/2,tilt,ct:Math.sqrt(1-tilt*tilt),u}}
+function ppos(G){const d=pDay0+pt,out=[];
+for(let i=0;i<10;i++){if(i===8)continue;const o=pobj(i),a=o.L0*D2R+TAU*d/o.yd,R=(i===9?PLUTO_R:ORB[i])*G.u,ca=Math.cos(a),sa=Math.sin(a),dk=1-.08*sa*G.ct;let px=ca*R,py=-sa*R*G.tilt;
+if(i===9){const c=Math.cos(PROT),s=Math.sin(PROT);[px,py]=[px*c-py*s,px*s+py*c]}
+out.push({i,a,x:G.cx+px,y:G.cy+py,z:sa,r:Math.max(i===9?2:2.4,o.s*G.u*.62*dk),L:[-ca,sa*G.tilt,sa*G.ct]})}
+out.push({i:8,x:G.cx,y:G.cy,z:0,r:Math.max(9,G.u*1.55)});return out}
+function porbit(G,i,front){const hi=i===psel,hv=i===phov&&!hi,R=(i===9?PLUTO_R:ORB[i])*G.u;pc.save();pc.translate(G.cx,G.cy);if(i===9){pc.rotate(PROT);pc.setLineDash([3,5])}
+pc.strokeStyle=hi?'rgba(110,160,255,.85)':hv?'rgba(255,255,255,.42)':`rgba(190,205,255,${front?.17:.09})`;pc.lineWidth=hi?1.7:1;pc.beginPath();pc.ellipse(0,0,R,R*G.tilt,0,front?0:Math.PI,front?Math.PI:TAU);pc.stroke();pc.restore()}
+function pbelt(G,arr,col){const d=pDay0+pt;pc.fillStyle=col;for(const p of arr){const a=p.a+TAU*d*p.v,R=p.r*G.u;pc.fillRect(G.cx+Math.cos(a)*R,G.cy-Math.sin(a)*R*G.tilt,p.z,p.z)}}
+function ptrail(G,b){if(b.i>7)return;const R=ORB[b.i]*G.u,D=Math.max(.22,Math.min(.85,TAU*45/PL[b.i].yd));pc.lineWidth=Math.max(1,Math.min(3,b.r*.6));pc.lineCap='round';pc.strokeStyle=PL[b.i].c[0];
+for(let k=0;k<6;k++){pc.globalAlpha=.4*(1-k/6);pc.beginPath();pc.ellipse(G.cx,G.cy,R,R*G.tilt,0,-b.a+D*k/6,-b.a+D*(k+1)/6);pc.stroke()}pc.globalAlpha=1}
+function pmoon(G,b,behind){const m=TAU*(pDay0+pt)/27.32,s=Math.sin(m);if((s>0)!==behind)return;const mr=b.r*2.3+3;pc.fillStyle='#cfd2d8';pc.beginPath();pc.arc(b.x+Math.cos(m)*mr,b.y-s*mr*G.tilt,Math.max(1.1,b.r*.27),0,TAU);pc.fill()}
+function pbody(G,b){const sp=pspinT*pobj(b.i).spin*TAU;ptrail(G,b);if(b.i===2&&b.r>=3)pmoon(G,b,true);drawPlanet(pc,b.i,b.x,b.y,b.r,b.L,sp);if(b.i===2&&b.r>=3)pmoon(G,b,false)}
+function pdraw(now){const G=pgeo(),P=ppos(G),sun=P[P.length-1];ppts=P;
+pc.setTransform(1,0,0,1,0,0);pc.drawImage(pstarC,0,0);pc.setTransform(pdpr,0,0,pdpr,0,0);
+const rm=!pplay&&matchMedia('(prefers-reduced-motion:reduce)').matches;pc.fillStyle='#fff';for(const s of STW){pc.globalAlpha=rm?.6:.2+.8*Math.abs(Math.sin(now*.001*s.s+s.p));pc.fillRect(s.x,s.y,s.z,s.z)}pc.globalAlpha=1;
+for(let i=0;i<10;i++)if(i!==8)porbit(G,i,0);
+pbelt(G,KUI,'rgba(170,180,215,.32)');pbelt(G,AST,'rgba(205,190,165,.55)');
+sunGlow(pc,sun.x,sun.y,sun.r,3.3*(1+.03*Math.sin(now*.0012)));
+const pl=P.filter(b=>b.i!==8).sort((a,b)=>b.z-a.z);
+for(const b of pl)if(b.z>0)pbody(G,b);
+sunRays(pc,sun.x,sun.y,sun.r,now);sunDisc(pc,sun.x,sun.y,sun.r,pspinT*SUN.spin*TAU);
+for(let i=0;i<10;i++)if(i!==8)porbit(G,i,1);
+for(const b of pl)if(b.z<=0)pbody(G,b);
+if(!S.learn)return;
+// belts labels
+if(G.u>=24){pc.font='400 11px "Readex Pro",system-ui,sans-serif';pc.textAlign='center';pc.textBaseline='middle';pc.fillStyle='rgba(215,200,175,.6)';pc.fillText('حزام الكويكبات',G.cx,G.cy+6.7*G.u*G.tilt+12);pc.fillStyle='rgba(180,190,225,.5)';pc.fillText('حزام كايبر',G.cx,G.cy-13*G.u*G.tilt-16)}
+// selection + labels
+for(const b of P){const sel=b.i===psel,hv=b.i===phov;if(sel||hv){const rr=b.i===5?b.r*1.6:b.r+6;pc.save();pc.strokeStyle=sel?'#7fb0ff':'rgba(255,255,255,.55)';pc.lineWidth=sel?1.8:1.2;if(sel){pc.setLineDash([5,4]);pc.lineDashOffset=-now*.012}pc.beginPath();pc.arc(b.x,b.y,rr,0,TAU);pc.stroke();pc.restore()}}
+pc.textAlign='center';pc.textBaseline='top';
+for(const b of P){const sel=b.i===psel,hv=b.i===phov;if(!(sel||hv||G.u>=17))continue;const o=pobj(b.i),y=b.y+(b.i===5?b.r*1.25:b.i===8?b.r+4:b.r)+6;
+pc.font=(sel||hv?'600 13px':'500 12px')+' "Readex Pro",system-ui,sans-serif';pc.fillStyle='rgba(0,0,0,.6)';pc.fillText(o.n,b.x+1,y+1);pc.fillStyle=sel?'#fff':hv?'#eaf1ff':'rgba(225,232,255,.78)';pc.fillText(o.n,b.x,y);
+if((sel||hv)&&o.au){pc.font='400 11px "Readex Pro",system-ui,sans-serif';pc.fillStyle='rgba(190,205,240,.85)';pc.fillText(o.au+' و.ف',b.x,y+17)}}}
+function phit(x,y){let best=-1,bd=9;for(const b of ppts){const rr=b.i===5?b.r*2.1:b.i===8?b.r+6:Math.max(b.r+8,14),d=Math.hypot(x-b.x,y-b.y)/rr;if(d<1&&d<bd){bd=d;best=b.i}}return best}
+pcv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=phit(e.offsetX,e.offsetY);if(h!==phov){phov=h;pcv.classList.toggle('hov',h>=0)}});
+pcv.addEventListener('pointerleave',()=>{phov=-1;pcv.classList.remove('hov')});
+pcv.addEventListener('click',e=>{if(pmode==='deep'||performance.now()-hdragEnd<300)return;const h=phit(e.offsetX,e.offsetY);if(h>=0)pinfo(h);else if(psel>=0)pclose()});
+function ploop(now){if(S.tab!=='planets'){prun=false;return}requestAnimationFrame(ploop);const dt=Math.min(.05,Math.max(0,(now-plast)/1000));plast=now;
+if(pplay){pt+=dt*15.2*pspeed*(pmode==='helix'?3:1);pspinT+=dt*Math.sqrt(pspeed)}if(pmode==='helix'&&!hdrag&&!PRM.matches){hcam.y+=dt*hvel;if(hcam.y>1.05)hvel=-Math.abs(hvel);if(hcam.y<.2)hvel=Math.abs(hvel)}
+if(S.learn!==plearn){plearn=S.learn;playout()}
+const k=1-Math.exp(-dt*7);for(const q of ['l','r','t','b'])pRc[q]+=(pT[q]-pRc[q])*k;
+if(pmode==='helix')pdrawH(now);else if(pmode==='deep')pdrawD(now,dt);else pdraw(now);if(pfade>0){pc.globalAlpha=pfade;pc.fillStyle='#02030a';pc.fillRect(0,0,PW,PH);pc.globalAlpha=1;pfade=Math.max(0,pfade-dt*2.8)}if(now-pElT>250){pElT=now;pdate()}}
+function penter(){if(pneed||!PW)psize();else playout();plearn=S.learn;if(!prun){prun=true;plast=performance.now();requestAnimationFrame(ploop)}}
+
+// controls
+const PDF=new Intl.DateTimeFormat('ar-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
+function pdate(){$('pEl').textContent=PDF.format(new Date(Date.now()+pt*864e5));$('pElS').textContent=pt<1?'مواقعها اليوم':'↺ عودة إلى اليوم'}
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l11-6.5a1 1 0 000-1.72l-11-6.5A1 1 0 008 5.5z"/></svg>';
+function setPlay(v){pplay=v;$('pPlay').innerHTML=v?PAUSE:PLAY;$('pPlay').setAttribute('aria-label',v?'إيقاف الحركة':'تشغيل الحركة')}
+$('pPlay').onclick=()=>setPlay(!pplay);setPlay(pplay);
+$('pSpd').onclick=e=>{const b=e.target.closest('button');if(!b)return;pspeed=+b.dataset.s;[...$('pSpd').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(!pplay)setPlay(true)};
+$('pNow').onclick=()=>{pt=0;pdate()};pdate();
+$('pStrip').innerHTML=PORD.map(i=>{const o=pobj(i);return `<button class="pc" data-i="${i}" aria-pressed="false"><img alt="" src="${ICON[i]}"><span><b>${o.n}</b><small>${i===8?'<span class="on8">النجم</span>':i===9?'قزم · '+o.au+' و.ف':o.au+' و.ف'}</small></span>${i<8?`<i class="pn">${i+1}</i>`:''}</button>`}).join('');
+$('pStrip').onclick=e=>{const b=e.target.closest('.pc');if(!b)return;const i=+b.dataset.i;if(i===psel)pclose();else pinfo(i)};
+const fx1=v=>v>=10?Math.round(v).toLocaleString('en-US'):(+v.toFixed(1)).toString();
+const pgrad=i=>{const c=pobj(i).c;return `radial-gradient(circle at 34% 30%,${c[0]},${c[1]})`};
+const ptemp=t=>`<span dir="ltr">${t}°</span>م`;
+function pstats(i){const o=pobj(i);if(i===8)return [['النوع',o.t],['القطر','1.39 مليون كم','109 أضعاف قطر الأرض'],['حرارة السطح','نحو 5,500°م'],['حرارة اللبّ','نحو 15 مليون °م'],['العمر','نحو 4.6 مليار سنة'],['الجاذبية','28×','مقارنةً بالأرض'],['تدور حول نفسها في','نحو 27 يومًا'],['يصل ضوؤها إلى الأرض في','8 دقائق و20 ثانية'],['كتلتها','99.8%','من كتلة المجموعة الشمسية كلها',1]];
+return [['البعد عن الشمس',o.dist,o.au+' وحدة فلكية'],['القطر',o.dia.toLocaleString('en-US')+' كم'],['طول اليوم (دورته حول نفسه)',o.rot,'',1],['طول السنة',o.year],['الأقمار',o.moons],['متوسط الحرارة',ptemp(o.temp)],['الجاذبية',o.g+'×','مقارنةً بالأرض'],['يصله ضوء الشمس في',o.light],['النوع',o.t,'',1]]}
+function pinfo(i){if(pmode==='deep')return;psel=i;const o=pobj(i),k=PORD.indexOf(i),pp=PORD[k-1],nx=PORD[k+1],sun=i===8;
+const sub=sun?'نجم المجموعة الشمسية':i===9?'كوكب قزم خلف نبتون':`الكوكب ${ORDm[i]} من الشمس`;
+const nb=(j,d)=>j==null?`<button disabled>${d<0?'البداية':'النهاية'}</button>`:`<button data-g="${j}">${d<0?'<span>→</span>':''}<img alt="" src="${ICON[j]}">${pobj(j).n}${d>0?'<span>←</span>':''}</button>`;
+$('pInfo').innerHTML=`<div class="ph"><img alt="" src="${ICON[i]}"><div><small>${sub}</small><h2>${o.n}</h2><span class="ptag">${o.t}</span></div><button class="x" id="pX" aria-label="إغلاق">×</button></div>
+<div class="seg ptabs" id="pTabs" role="group" aria-label="أقسام البطاقة">${['نظرة عامة','من الداخل',sun?'العائلة':'الأقمار','الاستكشاف'].map((t,j)=>`<button data-t="${j}" aria-pressed="${j===ptab}">${t}</button>`).join('')}</div>
+<div id="pTab"></div><div class="pfact"><b>هل تعلم؟</b>${o.f}</div><div class="pnav">${nb(pp,-1)}${nb(nx,1)}</div>`;
+ptabR();const P=$('pInfo');P.scrollTop=0;if(!P.classList.contains('on'))P.classList.add('on');pv.classList.add('open');
+$('pX').onclick=pclose;$('pTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ptab=+b.dataset.t;[...$('pTabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));ptabR()};
+P.querySelector('.pnav').onclick=e=>{const b=e.target.closest('[data-g]');if(b)pinfo(+b.dataset.g)};
+document.querySelectorAll('.pc').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});playout()}
+function pcalc(){if(psel<0||!$('pW'))return;const o=pobj(psel),w=+$('pW').value,a=$('pA')?+$('pA').value:0;if(w>0)pw.w=w;if(a>0)pw.a=a;store.set('pw',pw);
+$('pWr').textContent=w>0?fx1(w*o.g):'—';if($('pAr'))$('pAr').textContent=a>0?(v=>v<1?v.toFixed(2):fx1(v))(a*365.25/o.yd):'—'}
+function pclose(){psel=-1;$('pInfo').classList.remove('on');pv.classList.remove('open');document.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',false));playout()}
+addEventListener('keydown',e=>{if(S.tab!=='planets'||!S.learn||pmode==='deep'||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea')||$('sheet').classList.contains('on'))return;
+if(e.key==='Escape'&&psel>=0){pclose();return}
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const k=PORD.indexOf(psel),d=e.key==='ArrowLeft'?1:-1,n=k<0?(d>0?0:PORD.length-1):Math.max(0,Math.min(PORD.length-1,k+d));pinfo(PORD[n]);e.preventDefault()}
+else if(e.key===' '&&!e.target.closest('button')){setPlay(!pplay);e.preventDefault()}});
+
+// planets quiz
+const TRAITS=[['أيّ كوكب هو الأقرب إلى الشمس؟',0],['أيّ كوكب هو الأبعد عن الشمس؟',7],['ما أكبر كوكب في المجموعة الشمسية؟',4],['ما أصغر كوكب في المجموعة الشمسية؟',0],['ما أشد الكواكب حرارة؟',1],['أيّ كوكب يُلقَّب بالكوكب الأحمر؟',3],['أيّ كوكب يدور وهو مستلقٍ على جانبه؟',6],['أيّ كوكب يمكن أن يطفو على الماء لو وُجد حوض يتسع له؟',5],['أيّ كوكب لديه أكبر عدد من الأقمار المعروفة؟',5],['على أيّ كوكب يوجد أعلى بركان معروف (أوليمبوس مونس)؟',3],['أيّ كوكب يملك البقعة الحمراء العظيمة؟',4],['أيّ كوكب تستغرق دورته حول نفسه وقتًا أطول من دورته حول الشمس؟',1],['في أيّ كوكب تهبّ أسرع الرياح؟',7],['أيّ كوكب يغطي الماء نحو 71% من سطحه؟',2],['أيّ كوكب يشتهر بحلقاته الضخمة اللامعة؟',5],['ما ألمع كوكب في سماء الليل؟',1],['أيّ كوكب اكتُشف بالحسابات الرياضية قبل رؤيته؟',7],['ما الكوكب الوحيد المعروف بوجود حياة عليه؟',2],['أيّ كوكب له أبرد غلاف جوي بين الكواكب؟',6],['أيّ كوكب يكتسب لونه الأحمر من صدأ الحديد؟',3],['حول أيّ كوكب يدور غانيميد، أكبر قمر في المجموعة الشمسية؟',4],['حول أيّ كوكب يدور القمر تيتان ذو البحيرات الميثانية؟',5],['أيّ كوكب وصل إليه «مسبار الأمل» العربي عام 2021؟',3],['أيّ كوكب له قمران فقط هما فوبوس وديموس؟',3],['أيّ كوكب دارت حوله مركبة كاسيني 13 عامًا؟',5],['أيّ كوكب يشغل لبّه الحديدي نحو 85% من نصف قطره؟',0],['حول أيّ كوكب يدور تريتون بعكس اتجاه دورانه؟',7],['أيّ كوكب لم تزره إلا مركبة واحدة هي فوياجر 2 عام 1986؟',6]];
+let pq=null;const recent=[];
+function genPQ(){let q;for(let n=0;n<40;n++){const r=Math.random(),a=Math.random()*8|0;
+if(r<.34){const t=TRAITS[Math.random()*TRAITS.length|0];q={k:'t'+t[0],text:t[0],a:t[1]}}
+else if(r<.54)q={k:'i'+a,img:1,a};
+else if(r<.68)q={k:'o'+a,text:`ما الكوكب ${ORDm[a]} من حيث القرب من الشمس؟`,a};
+else if(r<.78)q={k:'r'+a,text:`ما ترتيب ${PL[a].n} بين الكواكب من حيث القرب من الشمس؟`,a,ord:1};
+else if(r<.89)q={k:'y'+a,text:`أيّ كوكب تستغرق دورته حول الشمس ${PL[a].year}؟`,a};
+else q={k:'l'+a,text:`أيّ كوكب يصله ضوء الشمس بعد نحو ${PL[a].light}؟`,a};
+if(!recent.includes(q.k))break}
+recent.push(q.k);if(recent.length>14)recent.shift();return q}
+function nextPQ(){clearTimeout(timer);const q=pq=genPQ();dots('p');$('pNext').textContent='السؤال التالي';
+$('pStage').innerHTML=q.img?`<div><div class="qlab">ما اسم هذا الكوكب؟</div><img class="pbig" alt="كوكب غامض" src="${ICON[q.a]}"></div>`:`<div class="ptxt">${esc(q.text)}</div>`;
+const ch=shuf([q.a,...shuf([0,1,2,3,4,5,6,7].filter(x=>x!==q.a)).slice(0,3)]);
+$('pOpts').innerHTML=ch.map((x,k)=>q.ord?`<button class="opt" data-k="${k+1}" data-i="${x}">${ORDm[x]}</button>`:`<button class="opt po" data-k="${k+1}" data-i="${x}"><img alt="" src="${ICON[x]}">${PL[x].n}</button>`).join('');
+$('pRev').classList.remove('on');$('pNext').classList.remove('on')}
+$('pOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||!pq)return;clearTimeout(timer);const q=pq,ok=+b.dataset.i===q.a,p=PL[q.a];
+$('pOpts').querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.i===q.a?'ok':x===b?'bad':'dim')});
+score(ok);if(ok)burst(b);tally('p',ok,{pic:ICON[q.a],n:p.n,k:`الكوكب ${ORDm[q.a]} من الشمس`});
+$('pRev').innerHTML=`<img class="pi" alt="" src="${ICON[q.a]}"><div><b>${p.n} · الكوكب ${ORDm[q.a]} من الشمس</b><span>${p.f}</span></div>`;$('pRev').classList.add('on');
+$('pNext').textContent=rDone('p')?'عرض النتيجة':'السؤال التالي';$('pNext').classList.add('on');if(ok)timer=setTimeout(()=>adv('p',nextPQ),3400)};
+$('pNext').onclick=()=>{clearTimeout(timer);adv('p',nextPQ)};
+nextPQ();
+
+// planets: deeper data (layers, moons, missions)
+const PX={
+0:{it:'كوكب صخري كثيف، معظم حجمه لبّ من الحديد.',L:[['القشرة',1,'#a9a39a','صخرية رقيقة مليئة بالفوّهات'],['الوشاح',.97,'#7d6b5d','صخور سيليكاتية'],['اللبّ الحديدي',.83,'#c98a4b','ضخم جدًا: يشغل نحو 85% من نصف قطره']],mi:'لا يملك عطارد أي قمر.',mo:[],
+ms:[['1974','مارينر 10','أول مركبة تزور عطارد، وصوّرت نحو نصف سطحه'],['2011','ماسنجر','أول مركبة تدور حوله، ورسمت خريطة كاملة لسطحه'],['2018','بيبي كولومبو','مهمة أوروبية يابانية انطلقت عام 2018 لتدور حوله']]},
+1:{it:'تشبه الأرض من الداخل، لكن غلافها الجوي خانق وحارق.',L:[['الغلاف الجوي',1,'#e8c98a','ثاني أكسيد الكربون، وضغطه عند السطح 92 ضعف ضغط الأرض'],['القشرة',.93,'#b07a45','صخور بركانية'],['الوشاح',.9,'#8c3f22','صخور ساخنة'],['اللبّ',.47,'#e3a040','حديد ونيكل']],mi:'لا تملك الزهرة أي قمر.',mo:[],
+ms:[['1962','مارينر 2','أول مركبة تنجح في التحليق قرب كوكب آخر'],['1970','فينيرا 7','أول مركبة ترسل بيانات من سطح كوكب آخر'],['1990','ماجلان','رسمت خريطة سطح الزهرة بالرادار عبر السحب'],['2015','أكاتسوكي','مركبة يابانية درست طقس الزهرة ورياحها']]},
+2:{it:'طبقات تشبه البصلة، ولبّها الداخلي حار كسطح الشمس تقريبًا.',L:[['القشرة',1,'#5f8f52','سماكتها من 5 إلى 70 كم'],['الوشاح',.99,'#c4562a','صخور شبه منصهرة تتحرك ببطء'],['اللبّ الخارجي',.55,'#f0a030','حديد ونيكل سائلان يولّدان المجال المغناطيسي'],['اللبّ الداخلي',.19,'#fff1a6','كرة صلبة حرارتها نحو 5,200°م']],mi:'للأرض قمر واحد، وهو خامس أكبر قمر في المجموعة الشمسية.',mo:[['القمر','قطره 3,474 كم، ويبتعد عنا نحو 3.8 سم كل عام، ونرى دائمًا وجهه نفسه','#c9c9c9']],
+ms:[['1957','سبوتنيك 1','أول قمر صناعي في التاريخ'],['1961','فوستوك 1','يوري غاغارين أول إنسان في الفضاء'],['1969','أبولو 11','أول هبوط للبشر على سطح القمر'],['1998','محطة الفضاء الدولية','مختبر يدور حول الأرض، يسكنه روّاد الفضاء باستمرار منذ عام 2000'],['2021','تلسكوب جيمس ويب','أقوى تلسكوب فضائي، يرصد أعماق الكون']]},
+3:{it:'كوكب صخري بلبّ سائل، وقشرته غنية بالحديد.',L:[['القشرة',1,'#c1440e','غنية بأكسيد الحديد (الصدأ)'],['الوشاح',.97,'#8a3a1a','صخور سيليكاتية'],['اللبّ',.54,'#e09a4a','حديد سائل غني بالكبريت']],mi:'قمران صغيران غير منتظمي الشكل، يُرجَّح أنهما كويكبان مأسوران.',mo:[['فوبوس','يقترب من المريخ ببطء، وقد يتحطم ويتحوّل إلى حلقة بعد نحو 50 مليون سنة','#7a6a5a'],['ديموس','صغير جدًا بقطر 12 كم تقريبًا، ويبدو من المريخ كنجم لامع','#9a8a78']],
+ms:[['1965','مارينر 4','أول صور قريبة للمريخ'],['1976','فايكنغ 1','أول مركبة تعمل بنجاح على سطح المريخ لفترة طويلة'],['1997','سوجورنر','أول عربة جوّالة على المريخ'],['2012','كيوريوسيتي','عربة بحجم سيارة تدرس صخور فوّهة غيل'],['2021','مسبار الأمل','أول مهمة عربية إلى المريخ (الإمارات)، تدرس غلافه الجوي'],['2021','برسيفيرانس','تجمع العينات، ورافقتها «إنجينيويتي» أول مروحية تحلّق على كوكب آخر']]},
+4:{it:'لا سطح صلبًا له؛ تزداد الحرارة والضغط كلما تعمّقت حتى يصير الهيدروجين معدنًا سائلًا.',L:[['الغلاف الجوي',1,'#e3c79c','سحب من الأمونيا وعواصف هائلة'],['هيدروجين سائل',.97,'#b98a5e','يتحوّل فيه الغاز إلى سائل تحت ضغط هائل'],['هيدروجين معدني',.8,'#6f7ea0','يوصل الكهرباء ويولّد أقوى مجال مغناطيسي بين الكواكب'],['اللبّ',.3,'#c46a3a','كثيف، مزيج من الصخور والجليد']],mi:'أكثر من 95 قمرًا مؤكدًا، أشهرها الأقمار الأربعة التي اكتشفها غاليليو عام 1610.',mo:[['غانيميد','أكبر قمر في المجموعة الشمسية، وأكبر من كوكب عطارد','#9a9086'],['آيو','أنشط جرم بركاني معروف، فيه مئات البراكين الثائرة','#e8d27a'],['يوروبا','تحت قشرته الجليدية محيط مالح، ومن أفضل الأماكن للبحث عن حياة','#d8cfc0'],['كاليستو','من أكثر الأجرام امتلاءً بالفوّهات','#6d6258']],
+ms:[['1973','بايونير 10','أول مركبة تعبر حزام الكويكبات وتزور المشتري'],['1979','فوياجر 1 و2','اكتشفتا براكين آيو وحلقات المشتري الخافتة'],['1995','غاليليو','أول مركبة تدور حول المشتري، وأسقطت مسبارًا في غلافه الجوي'],['2016','جونو','تدرس باطن المشتري وأقطابه'],['2024','يوروبا كليبر','في طريقها لدراسة محيط القمر يوروبا']]},
+5:{it:'يشبه المشتري من الداخل، لكنه أخف كثيرًا حتى إن كثافته أقل من الماء.',L:[['الغلاف الجوي',1,'#eedaa8','هيدروجين وهيليوم وسحب أمونيا'],['هيدروجين سائل',.95,'#c9ab72','طبقة سميكة جدًا'],['هيدروجين معدني',.5,'#7f8aa3','مصدر مجاله المغناطيسي'],['اللبّ',.22,'#b0703a','صخور وجليد']],mi:'274 قمرًا مؤكدًا، أكثر من أي كوكب آخر.',mo:[['تيتان','ثاني أكبر قمر، له غلاف جوي كثيف وبحيرات من الميثان السائل','#e0a84a'],['إنسيلادوس','تنطلق من قطبه الجنوبي نوافير ماء من محيط تحت الجليد','#f4f7fb'],['ميماس','فيه فوّهة ضخمة تجعله يشبه «نجمة الموت» في الأفلام','#bdbab4'],['ريا','ثاني أكبر أقمار زحل','#a8a49c']],
+ms:[['1979','بايونير 11','أول مركبة تزور زحل'],['1980','فوياجر 1 و2','صوّرتا الحلقات والأقمار عن قرب'],['2004','كاسيني','دارت حوله 13 عامًا، ثم غاصت في غلافه الجوي عام 2017'],['2005','هويغنز','هبطت على تيتان، وهو أبعد هبوط حققه البشر حتى اليوم']]},
+6:{it:'«عملاق جليدي»: تحت غلافه الجوي محيط كثيف من الماء والأمونيا والميثان.',L:[['الغلاف الجوي',1,'#a6e6ee','هيدروجين وهيليوم وميثان'],['الوشاح الجليدي',.8,'#3a8ea3','ماء وأمونيا وميثان في حالة سائلة كثيفة'],['اللبّ',.2,'#6b5a4a','صخور وحديد']],mi:'29 قمرًا، تحمل أسماء شخصيات من أعمال شكسبير وألكسندر بوب.',mo:[['تيتانيا','أكبر أقمار أورانوس','#b9aea4'],['ميراندا','فيه جرف «فيرونا روبس» بارتفاع نحو 20 كم، من أعلى الجروف المعروفة','#a9a6a2'],['أريل','ألمع أقمار أورانوس','#c8c4be'],['أوبيرون','ثاني أكبر أقماره','#8f857c']],
+ms:[['1986','فوياجر 2','المركبة الوحيدة التي زارت أورانوس، واكتشفت 10 أقمار جديدة']]},
+7:{it:'توأم أورانوس من الداخل، لكنه أكثر نشاطًا وعواصف.',L:[['الغلاف الجوي',1,'#7ca6ff','هيدروجين وهيليوم وميثان'],['الوشاح الجليدي',.8,'#2a45b5','ماء وأمونيا وميثان ساخنة وكثيفة'],['اللبّ',.25,'#6b5a4a','صخور وحديد']],mi:'16 قمرًا، تحمل أسماء آلهة البحر في الأساطير اليونانية.',mo:[['تريتون','يدور بعكس اتجاه دوران نبتون، ويُرجَّح أنه جرم أُسر من حزام كايبر','#d9c9c0'],['بروتيوس','ثاني أكبر أقمار نبتون','#7d7670'],['نيريد','مداره من أكثر مدارات الأقمار استطالة','#a39c94']],
+ms:[['1989','فوياجر 2','المركبة الوحيدة التي زارت نبتون، ورصدت البقعة المظلمة العظيمة ونوافير تريتون']]},
+8:{it:'محطة طاقة نووية عملاقة؛ تتولّد الطاقة في اللبّ وتحتاج آلاف السنين لتصل إلى السطح.',L:[['منطقة الحمل',1,'#ff8a1f','تصعد فيها الحرارة كفقاعات الماء المغلي'],['المنطقة الإشعاعية',.7,'#ffb43a','يحتاج الضوء آلاف السنين ليعبرها'],['اللبّ',.25,'#fff1a8','15 مليون °م، وفيه يحدث الاندماج النووي']],mi:'تمسك الشمس بجاذبيتها عائلة كبيرة من الأجرام:',mo:[['8 كواكب','من عطارد إلى نبتون','#5d9fff'],['5 كواكب قزمة','منها بلوتو وسيريس وإيريس','#eddcc8'],['ملايين الكويكبات','معظمها بين المريخ والمشتري','#a59a8a'],['مليارات المذنّبات','في حزام كايبر وسحابة أورت','#cfe0ff']],
+ms:[['1995','سوهو','يراقب الشمس منذ نحو 30 عامًا، واكتشف آلاف المذنّبات'],['2018','مسبار باركر الشمسي','أقرب جسم صنعه الإنسان إلى الشمس وأسرعه على الإطلاق'],['2020','سولار أوربتر','التقط أول صور لقطبي الشمس']]},
+9:{it:'عالم جليدي صغير، يُرجَّح أن تحت جليده محيطًا مائيًا.',L:[['قشرة جليدية',1,'#eddcc8','جليد نيتروجين وماء'],['محيط تحت السطح',.85,'#5a8ab0','محيط مائي محتمل'],['اللبّ الصخري',.7,'#7a6050','يشكّل معظم كتلته']],mi:'5 أقمار، أكبرها شارون.',mo:[['شارون','نصف حجم بلوتو تقريبًا، ويتقابلان دائمًا بالوجه نفسه','#9b958f'],['نيكس','قمر صغير غير منتظم الشكل','#c9c4bd'],['هيدرا','قمر صغير متطاول','#bcb7b0']],
+ms:[['2006','نيو هورايزنز','انطلقت عام 2006 ومرّت قرب بلوتو عام 2015، وصوّرت «القلب» الجليدي']]}};
+let ptab=0;
+function pcut(i){let s='<svg class="pcut" viewBox="0 0 220 120" aria-hidden="true"><defs><radialGradient id="pcg" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>';
+if(i===8)s+='<circle cx="110" cy="112" r="108" fill="rgba(255,170,60,.18)"/>';
+let pr=106;for(const [,f,c] of PX[i].L){const r=Math.min(f*100,pr-6);pr=r;s+=`<path d="M${110-r} 112A${r} ${r} 0 0 1 ${110+r} 112Z" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>`}
+return s+'<path d="M10 112A100 100 0 0 1 210 112Z" fill="url(#pcg)"/><line x1="2" y1="112.4" x2="218" y2="112.4" stroke="rgba(255,255,255,.3)"/></svg>'}
+function povw(i){const o=pobj(i),sun=i===8,h=o.fem?'ها':'ه',ra=o.dia/12742,B=86,eS=ra>=1?Math.max(2,B/ra):B,pS=ra>=1?B:Math.max(3,B*ra);
+const cmpT=i===2?'الأرض هي المقياس الذي نقارن به أحجام بقية الكواكب':sun?'قطرها 109 أضعاف قطر الأرض، ويتسع حجمها لنحو 1.3 مليون أرض':ra>=1.05?`قطر${h} ${fx1(ra)} ضعف قطر الأرض`:`قطر${h} نحو ${Math.round(ra*100)}% من قطر الأرض`;
+const fig=(j,s)=>`<figure><i style="width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;background:${pgrad(j)}${j===8?';box-shadow:0 0 30px #ff9a3c88':''}"></i>${pobj(j).n}</figure>`;
+return `<p class="pdesc">${o.d}</p><div class="pcmp">${i===2?fig(2,56):fig(i,pS)+fig(2,eS)}<p>${cmpT}</p></div>
+<dl class="pdl">${pstats(i).map(([a,b,c,w])=>`<div${w?' class="wide"':''}><dt>${a}</dt><dd>${b}${c?`<small>${c}</small>`:''}</dd></div>`).join('')}</dl>
+${sun||i===0||i===1?'':'<small class="pnote">أعداد الأقمار المؤكدة حتى عام 2025، وقد يُكتشف المزيد.</small>'}
+<div class="pcalc"><h3>جرّب بنفسك</h3><div class="pin"><label>وزنك على الأرض <input id="pW" lang="en" dir="ltr" type="number" inputmode="decimal" min="1" max="400" value="${pw.w}"> كغ</label>${sun?'':`<label>عمرك <input id="pA" lang="en" dir="ltr" type="number" inputmode="decimal" min="1" max="120" value="${pw.a}"> سنة</label>`}</div>
+<div class="pres"><div><b id="pWr"></b><span>وزنك على ${o.n} (كغ)</span></div><div>${sun?'<b>230</b><span>مليون سنة تستغرقها الشمس لتدور حول مركز المجرّة</span>':`<b id="pAr"></b><span>عمرك بسنوات ${o.n}</span>`}</div></div></div>`}
+function ptabR(){const i=psel,x=PX[i],t=ptab,el=$('pTab');if(!el)return;
+el.innerHTML=t===0?povw(i):t===1?`<p class="pmi">${x.it}</p>${pcut(i)}<div class="pleg">${x.L.map(([n,,c,d])=>`<div><i style="background:${c}"></i><b>${n}</b><span>${d}</span></div>`).join('')}</div>`
+:t===2?`<p class="pmi">${x.mi}</p>${x.mo.length?`<div class="pml">${x.mo.map(([n,d,c])=>`<div><i style="background:radial-gradient(circle at 34% 30%,#fff,${c} 45%,#24262d)"></i><b>${n}</b><span>${d}</span></div>`).join('')}</div>`:''}`
+:`<p class="pmi">أبرز المهمات التي زارت${i===8?' الشمس أو رصدتها':(pobj(i).fem?'ها':'ه')}:</p><div class="ptl">${x.ms.map(([y,n,d])=>`<div><em>${y}</em><b>${n}</b><span>${d}</span></div>`).join('')}</div>`;
+el.classList.remove('ptab');void el.offsetWidth;el.classList.add('ptab');
+if(t===0){$('pW').oninput=pcalc;if($('pA'))$('pA').oninput=pcalc;pcalc()}}
+
+// real motion: the Sun travels through the galaxy and the planets trace helices
+const mkR=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const HR=[1.15,1.6,2.1,2.65,3.9,4.85,5.75,6.55,0,7.3],HSZ=[.11,.17,.18,.14,.42,.36,.27,.26,.75,.09],HW=.015,HTW=1100;
+const HD=[-1,0,0],HE1=[.5,.866,0],HE2=[0,0,1];
+const PRM=matchMedia('(prefers-reduced-motion:reduce)');
+let hcam={y:.62,p:.3,d:19},hvel=.022,hdrag=null,hdragEnd=0,pfade=0,pmode='orbit',dz=0,dzT=0,dwheel=0,DSP=null,DAX=1,DAY=1,GLW=null;
+const DUST=(()=>{const R=mkR(5),a=[];for(let k=0;k<240;k++)a.push([R()*40,(R()-.5)*18,(R()-.5)*18,R()]);return a})();
+function hbasis(){const {l,r,t,b}=pRc,w=r-l,h=b-t,por=w<h*.9,cp=Math.cos(hcam.p),O=[cp*Math.sin(hcam.y),Math.sin(hcam.p),cp*Math.cos(hcam.y)],C=por?[O[0]*hcam.d,-5+O[1]*hcam.d,O[2]*hcam.d]:[5+O[0]*hcam.d,O[1]*hcam.d,O[2]*hcam.d],f=[-O[0],-O[1],-O[2]];
+let rx=-f[2],rz=f[0];const rl=Math.hypot(rx,rz)||1;rx/=rl;rz/=rl;const R=[rx,0,rz],U=[R[1]*f[2]-R[2]*f[1],R[2]*f[0]-R[0]*f[2],R[0]*f[1]-R[1]*f[0]];
+return{C,f,R,U,por,F:Math.max(60,por?Math.min(w*19/15.5,h*19/21):Math.min(w*19/23,h*19/12.5)),cx:(l+r)/2,cy:(t+b)/2}}
+function hproj(B,p){const v0=(B.por?p[1]:p[0])-B.C[0],v1=(B.por?-p[0]:p[1])-B.C[1],v2=p[2]-B.C[2],z=v0*B.f[0]+v1*B.f[1]+v2*B.f[2],x=v0*B.R[0]+v1*B.R[1]+v2*B.R[2],y=v0*B.U[0]+v1*B.U[1]+v2*B.U[2];return[B.cx+B.F*x/z,B.cy-B.F*y/z,z]}
+function hpos(i,dd){const o=pobj(i),th=o.L0*D2R+TAU*(pDay0+pt+dd)/o.yd,R=HR[i],c=Math.cos(th)*R,s=Math.sin(th)*R,sh=HW*dd;return[HD[0]*sh+HE1[0]*c,HE1[1]*c,s]}
+function pbg(now){pc.setTransform(1,0,0,1,0,0);pc.drawImage(pstarC,0,0);pc.setTransform(pdpr,0,0,pdpr,0,0);const rm=PRM.matches&&!pplay;pc.fillStyle='#fff';for(const s of STW){pc.globalAlpha=rm?.6:.2+.8*Math.abs(Math.sin(now*.001*s.s+s.p));pc.fillRect(s.x,s.y,s.z,s.z)}pc.globalAlpha=1}
+function pdrawH(now){const B=hbasis(),d0=pDay0+pt;pbg(now);
+pc.fillStyle='#b8c8ff';const sh=HW*d0*2.2;for(const p of DUST){const q=hproj(B,[(p[0]+sh)%40-16,p[1],p[2]]);if(q[2]<.8)continue;const s=Math.min(2.6,22/q[2]*(.4+p[3]*.6));pc.globalAlpha=Math.min(.75,10/q[2])*(.25+p[3]*.75);pc.fillRect(q[0],q[1],s,s)}pc.globalAlpha=1;
+const s0=hproj(B,[0,0,0]),s1=hproj(B,[HW*HTW*1.15,0,0]);if(s0[2]>.5&&s1[2]>.5){const g=pc.createLinearGradient(s0[0],s0[1],s1[0],s1[1]);g.addColorStop(0,'rgba(255,190,90,.6)');g.addColorStop(1,'rgba(255,150,60,0)');pc.strokeStyle=g;pc.lineWidth=3.5;pc.lineCap='round';pc.beginPath();pc.moveTo(s0[0],s0[1]);pc.lineTo(s1[0],s1[1]);pc.stroke()}
+const a1=hproj(B,[-1.5,0,0]),a2=hproj(B,[-3.4,0,0]);if(a1[2]>.5&&a2[2]>.5&&S.learn){pc.strokeStyle='rgba(255,214,140,.7)';pc.lineWidth=1.6;pc.setLineDash([4,5]);pc.lineDashOffset=-now*.02;pc.beginPath();pc.moveTo(a1[0],a1[1]);pc.lineTo(a2[0],a2[1]);pc.stroke();pc.setLineDash([]);const an=Math.atan2(a2[1]-a1[1],a2[0]-a1[0]);pc.fillStyle='rgba(255,214,140,.85)';pc.beginPath();pc.moveTo(a2[0]+Math.cos(an)*8,a2[1]+Math.sin(an)*8);pc.lineTo(a2[0]+Math.cos(an+2.5)*7,a2[1]+Math.sin(an+2.5)*7);pc.lineTo(a2[0]+Math.cos(an-2.5)*7,a2[1]+Math.sin(an-2.5)*7);pc.fill();
+pc.font='500 12px "Readex Pro",system-ui,sans-serif';pc.textAlign='center';pc.textBaseline='bottom';pc.fillStyle='rgba(255,224,170,.9)';pc.fillText('اتجاه حركة الشمس',a2[0],a2[1]-12)}
+pc.strokeStyle='rgba(200,215,255,.08)';pc.lineWidth=1;for(let i=0;i<8;i++){pc.beginPath();for(let k=0;k<=48;k++){const th=k/48*TAU,R=HR[i],q=hproj(B,[HE1[0]*Math.cos(th)*R,HE1[1]*Math.cos(th)*R,Math.sin(th)*R]);k?pc.lineTo(q[0],q[1]):pc.moveTo(q[0],q[1])}pc.stroke()}
+pc.globalCompositeOperation='lighter';pc.lineCap='round';pc.lineJoin='round';
+for(const i of [0,1,2,3,4,5,6,7,9]){const o=pobj(i),N=Math.round(Math.max(48,Math.min(460,HTW/o.yd*30))),pts=[];for(let k=0;k<=N;k++)pts.push(hproj(B,hpos(i,-HTW*k/N)));
+const CH=14,hi=i===psel||i===phov;pc.strokeStyle=o.c[0];pc.lineWidth=hi?2.6:1.5;
+for(let c=0;c<CH;c++){const k0=Math.floor(c*N/CH),k1=Math.floor((c+1)*N/CH),fa=Math.pow(1-c/CH,1.35);pc.beginPath();let st=false;for(let k=k0;k<=k1;k++){const q=pts[k];if(q[2]<.5){st=false;continue}if(st)pc.lineTo(q[0],q[1]);else{pc.moveTo(q[0],q[1]);st=true}}if(c<6){pc.lineWidth=hi?8:5.5;pc.globalAlpha=.13*fa;pc.stroke();pc.lineWidth=hi?2.6:1.5}pc.globalAlpha=(hi?1:.72)*fa;pc.stroke()}}
+pc.globalCompositeOperation='source-over';pc.globalAlpha=1;
+const P=[];for(const i of [0,1,2,3,4,5,6,7,9]){const w0=hpos(i,0),q=hproj(B,w0),w=B.por?[w0[1],-w0[0],w0[2]]:w0;if(q[2]<.6)continue;const lx=-(w[0]*B.R[0]+w[1]*B.R[1]+w[2]*B.R[2]),ly=w[0]*B.U[0]+w[1]*B.U[1]+w[2]*B.U[2],lz=w[0]*B.f[0]+w[1]*B.f[1]+w[2]*B.f[2],m=Math.hypot(lx,ly,lz)||1;P.push({i,x:q[0],y:q[1],z:q[2],r:Math.max(2,HSZ[i]*B.F/q[2]),L:[lx/m,ly/m,lz/m]})}
+if(s0[2]>.6)P.push({i:8,x:s0[0],y:s0[1],z:s0[2],r:Math.max(6,HSZ[8]*B.F/s0[2])});
+P.sort((a,b)=>b.z-a.z);ppts=P;
+for(const b of P){if(b.i===8){sunGlow(pc,b.x,b.y,b.r,3.3*(1+.03*Math.sin(now*.0012)));sunRays(pc,b.x,b.y,b.r,now);sunDisc(pc,b.x,b.y,b.r,pspinT*SUN.spin*TAU)}else drawPlanet(pc,b.i,b.x,b.y,b.r,b.L,pspinT*pobj(b.i).spin*TAU)}
+if(!S.learn)return;
+for(const b of P){const sel=b.i===psel,hv=b.i===phov;if(sel||hv){pc.save();pc.strokeStyle=sel?'#7fb0ff':'rgba(255,255,255,.55)';pc.lineWidth=sel?1.8:1.2;if(sel){pc.setLineDash([5,4]);pc.lineDashOffset=-now*.012}pc.beginPath();pc.arc(b.x,b.y,b.i===5?b.r*1.6:b.r+6,0,TAU);pc.stroke();pc.restore()}}
+const used=[];pc.textAlign='center';pc.textBaseline='top';
+for(const b of [...P].sort((a,b)=>a.z-b.z)){const sel=b.i===psel,hv=b.i===phov,y=b.y+(b.i===5?b.r*1.25:b.i===8?b.r+4:b.r)+6;if(!sel&&!hv&&used.some(u=>Math.abs(u[0]-b.x)<52&&Math.abs(u[1]-y)<17))continue;used.push([b.x,y]);
+pc.font=(sel||hv?'600 13px':'500 12px')+' "Readex Pro",system-ui,sans-serif';pc.fillStyle='rgba(0,0,0,.6)';pc.fillText(pobj(b.i).n,b.x+1,y+1);pc.fillStyle=sel?'#fff':'rgba(225,232,255,.82)';pc.fillText(pobj(b.i).n,b.x,y)}}
+pcv.addEventListener('pointerdown',e=>{if(pmode!=='helix')return;hdrag={x:e.clientX,y:e.clientY,y0:hcam.y,p0:hcam.p,m:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(!hdrag||e.pointerId!==hdrag.id)return;const dx=e.clientX-hdrag.x,dy=e.clientY-hdrag.y;if(!hdrag.m&&Math.hypot(dx,dy)>5){hdrag.m=true;pcv.classList.add('drag')}if(hdrag.m){hcam.y=hdrag.y0-dx*.006;hcam.p=Math.max(-1.2,Math.min(1.3,hdrag.p0+dy*.005))}});
+const hup=()=>{if(!hdrag)return;if(hdrag.m)hdragEnd=performance.now();hdrag=null;pcv.classList.remove('drag')};addEventListener('pointerup',hup);addEventListener('pointercancel',hup);
+pcv.addEventListener('wheel',e=>{if(pmode==='helix'){e.preventDefault();hcam.d=Math.max(8,Math.min(46,hcam.d*Math.exp(e.deltaY*.0012)))}else if(pmode==='deep'){e.preventDefault();const t=performance.now();if(t-dwheel>700&&Math.abs(e.deltaY)>4){dwheel=t;dstep(e.deltaY>0?1:-1)}}},{passive:false});
+
+// deep space: a powers-of-ten journey outward
+const DS=[
+{t:'الأرض والقمر',m:[['المسافة إلى القمر','384,400 كم'],['يقطعها الضوء في','1.3 ثانية']],f:'يمكن رصّ كواكب المجموعة الشمسية الأخرى كلها جنبًا إلى جنب في المسافة بين الأرض والقمر! والقمر هو الجرم الوحيد خارج الأرض الذي مشى عليه البشر (أبولو 11، عام 1969).'},
+{t:'المجموعة الشمسية',m:[['المسافة إلى نبتون','4.5 مليار كم'],['يقطعها الضوء في','نحو 4 ساعات']],f:'لو صغّرنا الشمس إلى حجم كرة قدم، لصارت الأرض بحجم حبّة فلفل على بعد 24 مترًا تقريبًا، ونبتون على بعد نحو 700 متر!'},
+{t:'حافة المجموعة الشمسية',m:[['بُعد فوياجر 1 عنّا','نحو 25 مليار كم'],['يقطعها الضوء في','نحو يوم كامل']],f:'تحيط بالمجموعة فقاعة عملاقة تصنعها رياح الشمس تُسمّى الغلاف الشمسي. عبرتها فوياجر 1 عام 2012، فصارت أول مركبة بشرية تصل إلى الفضاء بين النجوم.'},
+{t:'سحابة أورت',m:[['تمتد حتى','نحو 100,000 وحدة فلكية'],['يقطعها الضوء في','نحو سنة ونصف']],f:'سحابة هائلة من مليارات الأجسام الجليدية تحيط بالمجموعة الشمسية من كل جانب، ويُعتقد أنها مصدر المذنّبات طويلة الدورة. لم يرصدها أحد مباشرة حتى الآن.'},
+{t:'أقرب النجوم',m:[['أقرب نجم: بروكسيما قنطورس','4.24 سنة ضوئية'],['بسرعة فوياجر 1 نصله في','نحو 75 ألف سنة']],f:'أقرب نجم إلينا بعد الشمس قزم أحمر خافت لا يُرى بالعين المجردة، ويدور حوله كوكب واحد على الأقل. وكثير من أسماء النجوم اللامعة عربية الأصل، مثل الدبران ورِجل الجبّار ومنكب الجوزاء.'},
+{t:'مجرّة درب التبّانة',m:[['قطرها','نحو 100,000 سنة ضوئية'],['نبعد عن مركزها','نحو 26,000 سنة ضوئية']],f:'تضم مجرّتنا بين 100 و400 مليار نجم، وفي مركزها ثقب أسود هائل. تدور الشمس حول المركز مرة كل 230 مليون سنة تقريبًا؛ وحين كانت في موضعها الحالي آخر مرة، كانت الديناصورات الأولى تظهر على الأرض!'},
+{t:'المجموعة المحلية',m:[['المسافة إلى أندروميدا','2.5 مليون سنة ضوئية'],['عدد مجرّاتها','أكثر من 80 مجرّة']],f:'أندروميدا أبعد جرم يمكن رؤيته بالعين المجردة، والضوء الذي يصلك منها الليلة انطلق قبل ظهور الإنسان العاقل بأكثر من مليوني سنة!'},
+{t:'الكون المرئي',m:[['قطره','نحو 93 مليار سنة ضوئية'],['عمر الكون','13.8 مليار سنة']],f:'يضم الكون المرئي مئات المليارات من المجرّات، تتجمّع في خيوط وعناقيد عملاقة تشبه شبكة عنكبوت كونية، وبينها فراغات شاسعة. كل نقطة مضيئة هنا مجرّة كاملة!'}];
+function dsInit(){if(DSP)return;const R=mkR(31),core=[],arm=[],blue=[],pink=[];GLW=document.createElement('canvas');GLW.width=GLW.height=64;{const gx=GLW.getContext('2d'),gg=gx.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,214,190,.8)');gg.addColorStop(.35,'rgba(255,190,170,.26)');gg.addColorStop(1,'rgba(255,180,170,0)');gx.fillStyle=gg;gx.fillRect(0,0,64,64)}
+for(let k=0;k<600;k++)core.push([Math.pow(R(),1.6)*.26,R()*TAU,.6+R()*1.2,.25+R()*.5]);
+for(let k=0;k<2400;k++){const A=k%4,r=.1+Math.pow(R(),.75)*.9,th=A*TAU/4+Math.log(r/.1)*2.1+(R()-.5)*(.55-.3*r)*1.4,t=R(),p=[r,th,.5+R()*1.1,.22+R()*.6];(t<.05?pink:t<.3?blue:arm).push(p)}
+for(let k=0;k<500;k++)arm.push([.15+R()*.85,R()*TAU,.5+R()*.6,.08+R()*.2]);
+const oort=[];for(let k=0;k<2200;k++){const u=2*R()-1,ph=R()*TAU,q=Math.sqrt(1-u*u),r=.42+Math.pow(R(),.6)*.58;oort.push([q*Math.cos(ph)*r,u*r,q*Math.sin(ph)*r,.4+R()*.6])}
+const nodes=[[0,0,.03]];while(nodes.length<260)nodes.push([(R()*2-1)*2.5,(R()*2-1)*2.5,.02+R()*.04]);
+const ed=new Set,vi=[],bl=[],wm=[],g3=()=>(R()+R()+R()-1.5);
+nodes.forEach((n,i)=>{nodes.map((m,j)=>[j,Math.hypot(m[0]-n[0],m[1]-n[1])]).filter(x=>x[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,R()<.5?2:3).forEach(([j])=>ed.add(i<j?i+'-'+j:j+'-'+i))});
+for(const e of ed){const [i,j]=e.split('-').map(Number),a=nodes[i],b=nodes[j],L=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L,n=Math.round(L*95);for(let k=0;k<n;k++){const t=R(),o=g3()*.018;(R()<.5?vi:bl).push([a[0]+(b[0]-a[0])*t+nx*o,a[1]+(b[1]-a[1])*t+ny*o,.6+R()*.9,.2+R()*.5])}}
+for(const n of nodes)for(let k=0;k<22;k++)wm.push([n[0]+g3()*n[2],n[1]+g3()*n[2],.7+R(),.3+R()*.5]);
+const dw=[];for(let k=0;k<26;k++)dw.push([(R()-.5)*1.8,(R()-.5)*1.4,.6+R()]);
+DSP={gal:[{c:'#d6e4ff',p:arm},{c:'#ffe3b0',p:core},{c:'#9ec2ff',p:blue},{c:'#ff9ec8',p:pink}],oort,nodes,web:[{c:'#b9a2ff',p:vi},{c:'#8fb6ff',p:bl},{c:'#ffd6b5',p:wm}],dw}}
+function dglow(x,y,r,col,al){if(al<=0||r<=0)return;const g=pc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');pc.globalAlpha=al;pc.fillStyle=g;pc.beginPath();pc.arc(x,y,r,0,TAU);pc.fill()}
+function dtext(t,x,y,al,sz=13,col='#e8eeff',w=500){if(al<=.02)return;pc.globalAlpha=al;pc.font=`${w} ${sz}px "Readex Pro",system-ui,sans-serif`;pc.textAlign='center';pc.textBaseline='middle';pc.fillStyle='rgba(0,0,0,.65)';pc.fillText(t,x+1,y+1);pc.fillStyle=col;pc.fillText(t,x,y)}
+function dimg(i,x,y,r,al){if(r<.3||al<=0)return;const k=i===5?.47:i===8?.54:.8,s=r/k;pc.globalAlpha=al;pc.drawImage(ICC[i],x-s,y-s,2*s,2*s)}
+const labF=(R,R0)=>Math.max(0,Math.min(1,1-Math.abs(Math.log(R/R0))/Math.log(2.2)));
+function dgal(X,Y,R,rot,tilt,ang,a,step=1){if(a<=0)return;const ca=Math.cos(ang),sa=Math.sin(ang);pc.globalCompositeOperation='lighter';dglow(X,Y,R*.32,'rgba(255,220,160,.5)',a);
+for(const grp of DSP.gal){pc.fillStyle=grp.c;for(let k=0;k<grp.p.length;k+=step){const p=grp.p[k],th=p[1]+rot,x0=Math.cos(th)*p[0],y0=Math.sin(th)*p[0]*tilt;pc.globalAlpha=a*p[3];pc.fillRect(X+(x0*ca-y0*sa)*R,Y+(x0*sa+y0*ca)*R,p[2],p[2])}}pc.globalCompositeOperation='source-over'}
+function dring(x,y,tm,al,col){const pu=(tm*.0012)%1;pc.globalAlpha=al*(1-pu);pc.strokeStyle=col;pc.lineWidth=1.5;pc.beginPath();pc.arc(x,y,4+pu*16,0,TAU);pc.stroke();pc.globalAlpha=al;pc.fillStyle=col;pc.beginPath();pc.arc(x,y,2.6,0,TAU);pc.fill()}
+const DSD=[
+(X,Y,R,tm,a,R0)=>{if(R>R0*60)return;const la=a*labF(R,R0),er=R*.2,mo=tm*.00012,mr=R*.92,mx=X+Math.cos(mo)*mr,my=Y+Math.sin(mo)*mr*.34,mrr=Math.max(1.2,er*.27),bh=Math.sin(mo)<0;
+pc.globalAlpha=a*.35;pc.strokeStyle='#a9bdf0';pc.lineWidth=1;pc.setLineDash([3,6]);pc.beginPath();pc.ellipse(X,Y,mr,mr*.34,0,0,TAU);pc.stroke();pc.setLineDash([]);
+const moon=()=>{pc.globalAlpha=a;const g=pc.createRadialGradient(mx-mrr*.35,my-mrr*.35,0,mx,my,mrr);g.addColorStop(0,'#f1f2f5');g.addColorStop(1,'#5d6068');pc.fillStyle=g;pc.beginPath();pc.arc(mx,my,mrr,0,TAU);pc.fill()};
+if(bh)moon();dglow(X,Y,er*1.6,'rgba(110,170,255,.35)',a);dimg(2,X,Y,er,a);if(!bh)moon();
+dtext('الأرض',X,Y+er+16,la,14,'#fff',600);dtext('القمر',mx,my+mrr+12,la);dtext('مدار القمر · 384,400 كم',X,Y-mr*.34-12,la*.9,12,'#ffd9a0')},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0),d=pDay0+tm*.01;
+pc.globalAlpha=a*.5;pc.fillStyle='#cdbfa6';for(const p of AST){const th=p.a+TAU*d*p.v,rr=R*(.16+.84*(p.r-2.7)/9.2);pc.fillRect(X+Math.cos(th)*rr,Y-Math.sin(th)*rr*.62,1,1)}
+for(let i=0;i<8;i++){const rr=R*(.16+.84*(ORB[i]-2.7)/9.2),th=PL[i].L0*D2R+TAU*d/PL[i].yd,x=X+Math.cos(th)*rr,y=Y-Math.sin(th)*rr*.62;
+pc.globalAlpha=a*(i===2?.6:.22);pc.strokeStyle=i===2?'#7fb0ff':'#b4c3ee';pc.lineWidth=i===2?1.4:1;pc.beginPath();pc.ellipse(X,Y,rr,rr*.62,0,0,TAU);pc.stroke();
+const pr=Math.max(1.6,R*.012*(PL[i].s+.5));dimg(i,x,y,pr,a);if(i===2||i===4||i===7)dtext(PL[i].n,x,y+pr*(i===5?2:1)+11,la,12)}
+dimg(8,X,Y,Math.max(2,R*.055),a);dtext('الشمس',X,Y+Math.max(2,R*.055)+14,la,12,'#ffd27a')},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0);pc.save();pc.translate(X+R*.14,Y);pc.scale(1.15,.82);const g=pc.createRadialGradient(-R*.12,0,R*.05,0,0,R*.6);g.addColorStop(0,'rgba(90,150,255,0)');g.addColorStop(.75,'rgba(90,150,255,.09)');g.addColorStop(.93,'rgba(140,190,255,.34)');g.addColorStop(1,'rgba(140,190,255,0)');pc.globalAlpha=a;pc.fillStyle=g;pc.beginPath();pc.arc(0,0,R*.6,0,TAU);pc.fill();pc.restore();
+pc.globalAlpha=a*.35;pc.strokeStyle='#b4c3ee';pc.lineWidth=1;for(const k of [.035,.06]){pc.beginPath();pc.ellipse(X,Y,R*k,R*k*.62,0,0,TAU);pc.stroke()}
+dimg(8,X,Y,Math.max(1.5,R*.012),a);
+for(const [ang,dist,nm] of [[Math.PI+.55,.72,'فوياجر 1'],[Math.PI-.6,.64,'فوياجر 2']]){const x=X+Math.cos(ang)*R*dist,y=Y+Math.sin(ang)*R*dist*.8;pc.globalAlpha=la*.35;pc.strokeStyle='#fff';pc.setLineDash([2,4]);pc.beginPath();pc.moveTo(X,Y);pc.lineTo(x,y);pc.stroke();pc.setLineDash([]);dring(x,y,tm,a,'#ffffff');dtext(nm,x,y-16,la,12,'#fff')}
+dtext('الغلاف الشمسي',X+R*.14,Y-R*.42,la,13,'#a9c8ff',600);dtext('الكواكب',X,Y+R*.06+10,la*.8,11,'#cfd8f5')},
+(X,Y,Rs,tm,a,R0)=>{const la=a*labF(Rs,R0),R=Rs*Math.min(1,DAY*.95,DAX*.95),ro=tm*.00004,c=Math.cos(ro),s=Math.sin(ro);pc.globalCompositeOperation='lighter';pc.fillStyle='#d6e4ff';
+for(const p of DSP.oort){const x=p[0]*c-p[2]*s,z=p[0]*s+p[2]*c,y=p[1]*.9+z*.18,dp=(z+1)/2;pc.globalAlpha=a*(.2+.55*dp)*p[3];const sz=.9+dp*1.3;pc.fillRect(X+x*R,Y+y*R,sz,sz)}
+pc.globalCompositeOperation='source-over';dglow(X,Y,R*.13,'rgba(120,170,255,.45)',a);dimg(8,X,Y,Math.max(1.4,R*.01),a);
+dtext('سحابة أورت',X+R*.66,Y-R*.6,la,15,'#cfe0ff',600);dtext('الشمس والكواكب',X,Y+R*.1+12,la*.85,11)},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0),K=R/9.4;
+for(const ly of [2,4,6,8]){pc.globalAlpha=a*.2;pc.strokeStyle='#9fb4e8';pc.lineWidth=1;pc.setLineDash([2,5]);pc.beginPath();pc.ellipse(X,Y,ly*K,ly*K*.7,0,0,TAU);pc.stroke();pc.setLineDash([]);dtext(ly+' س.ض',X-ly*K,Y+10,la*.6,10,'#9fb4e8')}
+dimg(8,X,Y,Math.max(2.2,R*.02),a);dtext('الشمس',X,Y+Math.max(2.2,R*.02)+14,la,12,'#ffd27a');
+for(const [n,ly,ang,col,sz] of [['رِجل القنطور وبروكسيما',4.24,-.45,'rgba(255,220,150,.85)',2.4],['نجم برنارد',5.96,2.25,'rgba(255,120,90,.85)',1.4],['وولف 359',7.86,3.55,'rgba(255,110,80,.85)',1.2],['الشِّعرى اليمانية',8.6,.95,'rgba(190,215,255,.95)',3]]){const x=X+Math.cos(ang)*ly*K,y=Y+Math.sin(ang)*ly*K*.7;dglow(x,y,sz*6,col,a*.85);pc.globalAlpha=a;pc.fillStyle='#fff';pc.beginPath();pc.arc(x,y,Math.max(1,sz*.8),0,TAU);pc.fill();dtext(n,x,y+sz*3+10,la,12,'#fff',600);dtext(ly+' س.ض',x,y+sz*3+26,la*.8,11,'#b9c8ee')}},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0),rot=-tm*.00003,tilt=.62;dgal(X,Y,R,rot,tilt,0,a);const th=3.46+rot,x=X+Math.cos(th)*.52*R,y=Y+Math.sin(th)*.52*R*tilt;dring(x,y,tm,la,'#ffd27a');dtext('أنت هنا',x,y-18,la,13,'#ffe2a8',700);dtext('المركز: ثقب أسود هائل',X,Y+R*.12+14,la*.85,11,'#ffe9c9')},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0),rot=-tm*.00003,hx=Math.max(.8,Math.min(1.7,DAX*.75)),mw=[X,Y],an=[X+R*.62*hx,Y-R*.2],tr=[X+R*.8*hx,Y+R*.32];
+pc.fillStyle='#cdd8ff';for(const p of DSP.dw){pc.globalAlpha=a*.35;pc.fillRect(X+R*hx*(.38+p[0]*.75),Y+p[1]*R*.85,p[2],p[2])}
+dgal(mw[0],mw[1],R*.12,rot,.62,0,a,3);dgal(an[0],an[1],R*.3,rot*.8,.32,-.55,a,2);dgal(tr[0],tr[1],R*.09,rot,.75,.4,a,5);
+dglow(mw[0]+R*.1,mw[1]+R*.11,R*.03,'rgba(200,215,255,.6)',a);dglow(mw[0]+R*.15,mw[1]+R*.08,R*.02,'rgba(200,215,255,.5)',a);
+pc.globalAlpha=la*.45;pc.strokeStyle='#9fb4e8';pc.lineWidth=1;pc.setLineDash([3,5]);pc.beginPath();pc.moveTo(mw[0],mw[1]);pc.lineTo(an[0],an[1]);pc.stroke();pc.setLineDash([]);
+dtext('2.5 مليون سنة ضوئية',mw[0]+(an[0]-mw[0])*.36,mw[1]+(an[1]-mw[1])*.36+16,la*.9,11,'#bcd0ff');
+dtext('درب التبّانة',mw[0],mw[1]-R*.1-10,la,13,'#fff',600);dtext('أندروميدا',an[0],an[1]+R*.17+12,la,13,'#fff',600);dtext('المثلّث',tr[0],tr[1]+R*.07+14,la,12);dtext('سحابتا ماجلان',mw[0]+R*.13,mw[1]+R*.16+10,la*.85,11,'#cfd8f5')},
+(X,Y,R,tm,a,R0)=>{const la=a*labF(R,R0),ro=tm*.000008,c=Math.cos(ro),s=Math.sin(ro);pc.globalCompositeOperation='lighter';
+for(const grp of DSP.web){pc.fillStyle=grp.c;for(const p of grp.p){const x=X+(p[0]*c-p[1]*s)*R,y=Y+(p[0]*s+p[1]*c)*R;if(x<-4||y<-4||x>PW+4||y>PH+4)continue;pc.globalAlpha=a*p[3];pc.fillRect(x,y,p[2],p[2])}}
+for(const n of DSP.nodes){const x=X+(n[0]*c-n[1]*s)*R,y=Y+(n[0]*s+n[1]*c)*R,g=R*n[2]*1.9;if(x<-g||y<-g||x>PW+g||y>PH+g)continue;pc.globalAlpha=a*.6;pc.drawImage(GLW,x-g,y-g,2*g,2*g)}
+pc.globalCompositeOperation='source-over';dring(X,Y,tm,la,'#ffd27a');dtext('نحن هنا',X,Y-18,la,13,'#ffe2a8',700);dtext('الشبكة الكونية',X,Y-R*DAY*.8,la,15,'#d9ccff',600)}];
+function pdrawD(now,dt){dsInit();dz+=(dzT-dz)*(1-Math.exp(-dt*2.2));if(Math.abs(dzT-dz)<.003)dz=dzT;pbg(now);
+const {l,r,t,b}=pRc,X=(l+r)/2,Y=(t+b)/2,R0=Math.max(40,Math.min((r-l)*.46,(b-t)*.75)),i0=Math.min(DS.length-1,Math.floor(dz+1e-4)),f=Math.max(0,dz-i0),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+DAX=(r-l)/2/R0;DAY=(b-t)/2/R0;ppts=[];DSD[i0](X,Y,R0*Math.pow(16,-f),now,1-sm(.3,.92,f),R0);if(f>.002&&i0+1<DS.length)DSD[i0+1](X,Y,R0*Math.pow(16,1-f),now,sm(.08,.7,f),R0);
+pc.globalAlpha=1;pc.globalCompositeOperation='source-over'}
+function dstep(d){dgo(Math.max(0,Math.min(DS.length-1,dzT+d)))}
+function dgo(k){if(k===dzT)return;dzT=k;pdeepUI()}
+function pdeepUI(){const s=DS[dzT],k=dzT,c=$('pDeep');$('pdN').textContent=(k+1)+' من '+DS.length;$('pdT').textContent=s.t;$('pdM').innerHTML=s.m.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');$('pdF').textContent=s.f;
+$('pdDots').innerHTML=DS.map((x,j)=>`<button data-j="${j}" aria-label="${x.t}"${j===k?' aria-current="true"':''}></button>`).join('');$('pdPrev').disabled=k===0;$('pdNext').textContent=k===DS.length-1?'↺ عودة إلى الأرض':'أبعد ←';
+c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim');if(PW)playout()}
+$('pdPrev').onclick=()=>dstep(-1);$('pdNext').onclick=()=>dzT===DS.length-1?dgo(0):dstep(1);$('pdDots').onclick=e=>{const b=e.target.closest('[data-j]');if(b)dgo(+b.dataset.j)};
+const PSUB={orbit:'الكواكب مرتّبة من الأقرب إلى الأبعد عن الشمس · الأحجام والمسافات ليست بالمقياس الحقيقي · و.ف = وحدة فلكية (بُعد الأرض عن الشمس)',helix:'الشمس لا تقف ساكنة: تسبح حول مركز المجرّة بسرعة نحو 230 كم/ث وتجرّ الكواكب معها، فترسم مسارات حلزونية · اسحب لتدوير المشهد',deep:'رحلة من الأرض إلى حافة الكون المرئي · كل محطة أكبر من سابقتها بآلاف المرات'};
+function setPMode(m){if(!PSUB[m])m='orbit';pmode=m;store.set('pmode',m);pv.classList.toggle('helix',m==='helix');pv.classList.toggle('deep',m==='deep');[...$('pMode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('pSub').textContent=PSUB[m];phov=-1;pcv.classList.remove('hov');pfade=1;if(m==='deep'){if(psel>=0)pclose();pdeepUI()}else playout()}
+$('pMode').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==pmode)setPMode(b.dataset.m)};
+addEventListener('keydown',e=>{if(S.tab!=='planets'||!S.learn||pmode!=='deep'||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea')||$('sheet').classList.contains('on'))return;if(e.key==='ArrowLeft'){dstep(1);e.preventDefault()}else if(e.key==='ArrowRight'){dstep(-1);e.preventDefault()}});
+setPMode(store.get('pmode','orbit'));
+
+// tabs
+function go(t){if(!['flags','caps','map','planets'].includes(t))t='flags';S.tab=t;document.body.classList.toggle('map',t==='map');document.body.classList.toggle('planets',t==='planets');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));document.querySelector('.chips').style.display='';if(t==='planets')penter();if(t==='map'){size();if(needHome){needHome=false;frameTo(S.region,true)}dirty=true}}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t};
+addEventListener('hashchange',()=>{closeSheet();go(location.hash.slice(1))});
+new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readCol);
+
+// load data with progress
+async function get(u,share,base){const r=await fetch(u);const rd=r.body.getReader();let n=0,parts=[];const est=share.est;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;share.n=n;prog()}return JSON.parse(await new Blob(parts).text())}
+const pr={a:{n:0,est:760000},b:{n:0,est:1360000},c:{n:0,est:108000}};
+function prog(){const p=Math.min(99,Math.round((pr.a.n+pr.b.n+pr.c.n)/(pr.a.est+pr.b.est+pr.c.est)*100));$('lp').textContent=p+'%';$('lb').style.width=p+'%'}
+go(location.hash.slice(1));readCol();requestAnimationFrame(loop);
+Promise.all([get('world.json',pr.a),get('flags.json',pr.b),get('world110.json',pr.c)]).then(([topo,fl,topo2])=>{S.flags=fl;
+const byId={};C.forEach(c=>byId[c.id]=c);
+feats=topojson.feature(topo,topo.objects.countries).features.filter(f=>f.properties.name!=='Antarctica'||true);
+feats.forEach(f=>{f.cc=byId[f.id]||null;if(f.cc&&!f.cc.f)f.cc.f=f;else if(f.cc)f.cc=f.cc;f.b=d3.geoBounds(f);f.area=d3.geoArea(f);f.ce=d3.geoCentroid(f);f.small=f.area<.00012});
+const mk=(t)=>{const fs=topojson.feature(t,t.objects.countries).features;return {kn:{type:'FeatureCollection',features:fs.filter(f=>byId[f.id])},unk:{type:'FeatureCollection',features:fs.filter(f=>!byId[f.id])},mesh:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b)}};hi=mk(topo);lo=mk(topo2);smalls=feats.filter(f=>f.small&&f.cc);S.ready=true;size();
+nextFlag();nextCap();nextMap();renderLearn();$('load').classList.add('off')}).catch(err=>{$('lp').textContent='تعذّر التحميل، أعد فتح الصفحة.';console.error(err)});
+}
+</script>
+</body>
+</html>
